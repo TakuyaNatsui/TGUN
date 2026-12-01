@@ -85,7 +85,7 @@ footer { color: var(--muted); font-size: .85em; margin-top: 3em; padding-top: 1e
 <body>
 <button id="menu" type="button">☰ 目次</button>
 <nav id="toc">
-<div class="brand"><b>TGUN</b><span>ユーザーマニュアル ／ Version 3.0.0b2</span></div>
+<div class="brand"><b>TGUN</b><span>ユーザーマニュアル ／ Version 3.0.0b3</span></div>
 <ul>
 <li class="h2" data-chapter="1-tgun-でできること"><a href="#1-tgun-でできること">1. TGUN でできること</a></li>
 <li class="h3" data-chapter="1-tgun-でできること"><a href="#軸対称と座標">軸対称と座標</a></li>
@@ -169,6 +169,13 @@ footer { color: var(--muted); font-size: .85em; margin-top: 3em; padding-top: 1e
 <li class="h3" data-chapter="付録-b-コマンドラインcli"><a href="#b9-スクリプトの例-目標に合わせるパービアンスの自動調整">B.9 スクリプトの例: 目標に合わせる（パービアンスの自動調整）</a></li>
 <li class="h3" data-chapter="付録-b-コマンドラインcli"><a href="#b10-その他のコマンド">B.10 その他のコマンド</a></li>
 <li class="h2" data-chapter="付録-c-version-2-から移る人へ"><a href="#付録-c-version-2-から移る人へ">付録 C Version 2 から移る人へ</a></li>
+<li class="h2" data-chapter="付録-d-cli-用の入力tgunprojの書式"><a href="#付録-d-cli-用の入力tgunprojの書式">付録 D CLI 用の入力（.tgunproj）の書式</a></li>
+<li class="h3" data-chapter="付録-d-cli-用の入力tgunprojの書式"><a href="#d1-全体の形">D.1 全体の形</a></li>
+<li class="h3" data-chapter="付録-d-cli-用の入力tgunprojの書式"><a href="#d2-電場-e_domain">D.2 電場: e_domain</a></li>
+<li class="h3" data-chapter="付録-d-cli-用の入力tgunprojの書式"><a href="#d3-形状-geometry">D.3 形状: geometry</a></li>
+<li class="h3" data-chapter="付録-d-cli-用の入力tgunprojの書式"><a href="#d4-磁場-b_domain">D.4 磁場: b_domain</a></li>
+<li class="h3" data-chapter="付録-d-cli-用の入力tgunprojの書式"><a href="#d5-計算の設定-emissiontrackingiteration">D.5 計算の設定: emission・tracking・iteration</a></li>
+<li class="h3" data-chapter="付録-d-cli-用の入力tgunprojの書式"><a href="#d6-python-で入力を作る例">D.6 Python で入力を作る例</a></li>
 </ul>
 </nav>
 <main><article>
@@ -960,6 +967,7 @@ r &lt; 0 にはみ出させないでください（検査で誤りになりま�
 <ul>
 <li><strong>並べ替え</strong>: 領域の表の行を選び、表の下の <strong>↑ ↓</strong> で上下に動かせます。コイルを並び順にそろえるときなどに使います。表示の順番だけで、計算には影響しません（実行の前の確認も同じ並びになります）。</li>
 <li><strong>名前</strong>: 領域を選ぶと、表の下の欄で名前を付けられます。</li>
+<li><strong>メッシュの大きさ</strong>: 領域を選ぶと、表の下の「メッシュの大きさ」の欄で、その領域だけのメッシュの大きさを決められます（電場・磁場とも。例 <code>0.2 mm</code>。数値・パラメータの式。数だけなら mm）。空欄（か <code>0 mm</code>）なら、メッシュのタブの全体の大きさです。全体より細かくも粗くもできます。磁性体の中やビームの通る所だけを細かくしたり、遠くの空気を粗くしたりするのに使います。指定した領域は、表の値の列に「メッシュ 0.2 mm」と出ます。計算領域の外の種別（電極の領域・計算しない）では欄が出ません（<a href="#7-メッシュを作る">7 章</a>）。</li>
 <li><strong>検査</strong>: 右のパネルの一番下に、今の場の形状と物理の指定の検査の結果がいつも出ています。問題が無ければ「問題はありません。」です。主な内容:
 <ul>
 <li>電場: カソードが無い・2 つ以上ある、電極の領域の電極が選ばれていない</li>
@@ -984,7 +992,7 @@ B ≈ μ0 H + Js になり、それ以上は真空と同じ傾き μ0 でしか�
 <li>右のパネルの「飽和磁化 Js」と「初期磁化率 χ0」に値を入れます（数値またはパラメータの式）。</li>
 <li>入れた値の B–H 曲線が下に出ます。赤い点が膝の目安、破線が Js です。H の軸は対数の目盛りです（「H の軸を対数で表示する」を外すとリニアの目盛り）。カタログや測定の B–H 曲線と見比べて、値が妥当か確かめてください。</li>
 </ol>
-<figure><img loading="lazy" width="400" height="935" src="manual_images/sat_panel.png" alt="磁場の右のパネル（磁性体（飽和）の値と B–H 曲線）" /><figcaption>磁場の右のパネル（磁性体（飽和）の値と B–H 曲線）</figcaption></figure>
+<figure><img loading="lazy" width="400" height="965" src="manual_images/sat_panel.png" alt="磁場の右のパネル（磁性体（飽和）の値と B–H 曲線）" /><figcaption>磁場の右のパネル（磁性体（飽和）の値と B–H 曲線）</figcaption></figure>
 <p><strong>B–H 曲線から値を合わせる（Kennelly プロット）</strong></p>
 <p>このモデルでは H / M が H の 1 次式（H / M = 1/χ0 + H/Ms）になります。実測の B–H 曲線から
 M = B/μ0 − H を求め、横軸 H・縦軸 H/M のグラフに点を打って直線を引くと、</p>
@@ -1041,6 +1049,7 @@ sat_max は最大の飽和度）と、最後に「非線形の磁場計算: N �
 </tr>
 </tbody>
 </table>
+<p><strong>領域ごとの大きさ</strong>: 物理のタブで、閉領域ごとにメッシュの大きさを決められます（<a href="#65-領域の表と検査">6.5 節</a>）。決めていない領域は上の「大きさ」です。2 つの領域が接する境界は、細かいほうの大きさになります。カソード近傍の細分化と一緒に使えます（カソードの近くは、どちらか細かいほう）。実行の前の確認に「領域ごとのメッシュの大きさ」として出ます。</p>
 <p>欄に書いた値は、Enter を押すか、別の欄に移ると反映されます。書いたままリボンの「生成」などのボタンを押しても、その値が反映されてから始まります。</p>
 <p>カソード近傍を細かくしたときの欄（DGUN の取り込みの例）:</p>
 <figure><img loading="lazy" width="400" height="241" src="manual_images/mesh_panel_refine.png" alt="カソード近傍の細分化" /><figcaption>カソード近傍の細分化</figcaption></figure>
@@ -1972,12 +1981,13 @@ tgun beam -i work\gun.h5 --what summary
 </tr>
 </tbody>
 </table>
-<p>計算のコマンドは <code>.tgunproj</code> を読みます。<code>.tgunproj</code> を手に入れる方法は 4 つあります。</p>
+<p>計算のコマンドは <code>.tgunproj</code> を読みます。<code>.tgunproj</code> を手に入れる方法は 5 つあります。</p>
 <ol>
 <li><strong><code>tgun convert</code> でモデルから作る</strong>（<a href="#b3-モデルから入力を作る-params-と-convert">B.3 節</a>）。GUI を開かずに作れ、パラメータも書き換えられます。</li>
 <li>GUI の「ファイル」→「書き出し」→「CLI 用の入力（.tgunproj）…」（<a href="#105-cli-用の入力を書き出す">10.5 節</a>）。</li>
 <li>GUI で計算した結果のフォルダにある <code>model.tgunproj</code>（その計算に使った入力そのもの。<a href="#b7-gui-の計算を再現する">B.7 節</a>）。</li>
 <li><code>tgun import-dgun</code> で DGUN の入力から作る（<a href="#b6-取り込み-import-dgun-と-import-b">B.6 節</a>）。</li>
+<li>Python などのプログラムで JSON を直接書く（書けるキーの一覧と例は<a href="#付録-d-cli-用の入力tgunprojの書式">付録 D</a>）。</li>
 </ol>
 <blockquote class="warn"><p><strong>注意</strong>: <code>.tgunproj</code> を GUI に読み込むときは「開く」ではなく「取り込み」（<a href="#101-version-2--1-のプロジェクトを取り込む">10.1 節</a>）です。<code>.tgunproj</code> には式やパラメータが無いので、取り込んだモデルの形は座標だけになります。形や値を変えていく元は、モデルファイル（<code>.tgun</code>）の側に置いてください。</p>
 </blockquote>
@@ -2149,7 +2159,7 @@ I_total = 7.686871e+01 A (converged)
 </tbody>
 </table>
 <p>計算の設定（α・許容値・反復の上限・軌道の時間刻みなど）は、入力の中に書いてあります。モデルの計算の設定（<a href="#83-計算の設定">8.3 節</a>）が、<code>convert</code> のときにそのまま入ります。<code>--max-iter</code>・<code>--alpha</code> 以外の設定を変えるときは、
-GUI の計算のタブでモデルの設定を変えて保存し、<code>convert</code> し直します。</p>
+GUI の計算のタブでモデルの設定を変えて保存し、<code>convert</code> し直します。<code>.tgunproj</code> の <code>emission</code>・<code>tracking</code>・<code>iteration</code> を直接書き換えてもかまいません（キーの一覧は <a href="#d5-計算の設定-emissiontrackingiteration">D.5 節</a>。画面に無い設定もあります）。</p>
 <h3 id="b5-結果を見る-infoplotexportbeam">B.5 結果を見る: info・plot・export・beam</h3>
 <p>どのコマンドも、<code>-i</code> に結果のファイル（<code>.h5</code>）を渡します。コマンドラインで計算した結果だけでなく、<strong>GUI で計算した結果</strong>（モデルのデータフォルダの <code>results\0001-run\result.h5</code> など。<a href="#11-保存とフォルダの構成">11 章</a>）にも使えます。</p>
 <p><strong>info — 中身の一覧</strong></p>
@@ -2391,9 +2401,59 @@ exit Ekin    = 194909 eV (mean)
 </table>
 <p>できた <code>.tgunproj</code> は、そのまま <code>tgun run -p</code> で計算できます。GUI で形や設定を見るには、GUI の「ファイル」→「取り込み」→「DGUN の入力…」（<a href="#102-dgun-の入力を取り込む">10.2 節</a>）を使ってください（同じ変換をして、モデルとして保存します）。</p>
 <p><strong>磁場マップを .h5 に変える</strong></p>
-<pre><code class="language-bash">tgun import-b --file bmap.txt -o bmap.h5
+<pre><code class="language-bash">tgun import-b --file bmap.txt -o bmap.h5          # 4 列（z r Bz Br、SI）の格子の磁場
+tgun import-b --file axis.txt -o bmap.h5          # 軸上の Bz の 2 列（z [m]、Bz [T]）
+tgun import-b --file axis_mm_G.txt --z-unit mm --b-unit G --rmax 20 -o bmap.h5
 </code></pre>
-<p>テキストの磁場マップを、TGUN の磁場マップの形式（<code>.h5</code>）に変えます。GUI の「マップ取り込み」（<a href="#103-磁場マップを取り込む">10.3 節</a>）は、これと同じことをしてモデルに登録します。</p>
+<p>外部の磁場のデータを、TGUN の磁場マップの形式（<code>.h5</code>）に変えます。形式は、ファイルの拡張子と列の数で決まります（<code>--format</code> で指定もできます）。</p>
+<table>
+<thead>
+<tr>
+<th>引数</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--file</code></td>
+<td>元のファイル。必須</td>
+</tr>
+<tr>
+<td><code>-o</code></td>
+<td>出力（<code>.h5</code>）。必須</td>
+</tr>
+<tr>
+<td><code>--format</code></td>
+<td>元の形式。<code>auto</code>（既定）・<code>h5</code>（TGUN の磁場マップ・磁場のみの結果）・<code>map-txt</code>（4 列 z r Bz Br、SI）・<code>axis</code>（軸上の 2 列 z Bz）・<code>magdat</code>（DGUN の <code>mag.dat</code>。z [mm]、b [G]）。<code>auto</code> は、<code>.h5</code> なら h5、<code>z= … b= …</code> の行なら magdat、4 列なら map-txt、2 列なら axis</td>
+</tr>
+<tr>
+<td><code>--z-unit</code></td>
+<td>axis の z の単位: <code>m</code>（既定）・<code>cm</code>・<code>mm</code></td>
+</tr>
+<tr>
+<td><code>--b-unit</code></td>
+<td>axis の Bz の単位: <code>T</code>（既定）・<code>mT</code>・<code>G</code></td>
+</tr>
+<tr>
+<td><code>--rmax</code></td>
+<td>軸上の磁場を広げる r の上限 <strong>[mm]</strong>（既定 35。axis・magdat。<code>import-dgun</code> と同じ）</td>
+</tr>
+<tr>
+<td><code>--nr</code></td>
+<td>r の点数（既定 71。axis・magdat）</td>
+</tr>
+</tbody>
+</table>
+<p>軸上の磁場（axis・magdat）は、2 次のパラキシャル展開 Bz(z, r) = Bz0 − (r²/4)·Bz0''、Br(z, r) = −(r/2)·Bz0' で、
+0 ≤ r ≤ rmax の 2 次元のマップにします（GUI の「マップ取り込み」・<code>import-dgun</code> と同じ）。展開は r が磁場の変化の長さ（コイルの半径など）より十分小さい範囲で正しいので、<code>--rmax</code> はビームの通る範囲より少し大きい程度にします。マップの外（z がファイルの範囲の外・r &gt; rmax）の磁場は 0 です。行の順は問いません（z の順に並べ替えます）。
+<code>#</code> で始まる行は注釈として読み飛ばします。</p>
+<pre><code>axis profile: axis.txt (z [m], Bz [T])
+  z = -200 .. 200 mm, 801 pts / r = 0 .. 35 mm, 71 pts
+  Bz max = 0.0125664 T (paraxial expansion)
+B map imported: axis.txt -&gt; bmap.h5
+</code></pre>
+<p>z の範囲が 5 m を超える・|Bz| の最大が 20 T を超えるときは、単位の付け忘れ（mm・G で書いたファイル）かもしれないので、<code>注意:</code> の行で <code>--z-unit mm</code>・<code>--b-unit G</code> を案内します。</p>
+<p>できた <code>.h5</code> を計算に使うには、<code>.tgunproj</code> の <code>b_domain</code> を <code>{&quot;mode&quot;: &quot;import&quot;, &quot;import_file&quot;: &quot;bmap.h5&quot;}</code> にします（入力の隣のファイルは名前だけで書けます。<a href="#d4-磁場-b_domain">D.4 節</a>）。GUI の「マップ取り込み」（<a href="#103-磁場マップを取り込む">10.3 節</a>）は、これと同じことをしてモデルに登録します。</p>
 <h3 id="b7-gui-の計算を再現する">B.7 GUI の計算を再現する</h3>
 <p>GUI で計算すると、結果のフォルダ（モデルのデータフォルダの <code>results\0001-run\</code> など）に、その計算に使った入力
 <code>model.tgunproj</code> が置かれます。データフォルダの <code>command.log</code> には、同じ計算のコマンド（例 <code>tgun run -p model.tgunproj -o result.h5</code>）が記録されます。結果のフォルダでそのコマンドを実行すると、同じ計算を再現できます（結果を上書きしないように、<code>-o</code> は別の名前にしてください）。</p>
@@ -2559,14 +2619,551 @@ tgun selftest     # 小さな計算（平板ダイオードのメッシュと全
 <tr>
 <td>画面の言語</td>
 <td>日本語 / 英語</td>
-<td>日本語</td>
+<td>日本語 / 英語（「ファイル」→「言語（Language）…」）</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Version 2 のプロジェクトを使うには</strong>: 「ファイル」→「取り込み」→「TGUN v2 / v1 のプロジェクト…」で取り込み、
 <code>.tgun</code> として保存します（<a href="#101-version-2--1-のプロジェクトを取り込む">10.1 節</a>）。元のプロジェクトは変わりません。メッシュと計算の結果は移らないので、計算し直してください。</p>
 <p><strong>Version 3 に無いもの</strong>: プロジェクトの外の結果ファイル（CLI で計算した <code>.h5</code>）を開いて表示する機能は、まだありません。</p>
-<footer>TGUN 3.0.0b2 のユーザーマニュアル（2026-11-28 に作成）</footer>
+<hr />
+<h2 id="付録-d-cli-用の入力tgunprojの書式">付録 D CLI 用の入力（.tgunproj）の書式</h2>
+<p>CLI 用の入力 <code>.tgunproj</code> は、UTF-8 の JSON のファイル 1 つです。ふつうは <code>tgun convert</code> や GUI の書き出しで作りますが（<a href="#b2-2-種類のファイル-モデルファイルtgunと-cli-用の入力tgunproj">B.2 節</a>）、Python などのプログラムで直接書いてもかまいません（電極の形を式で作る・設定を振るなど。例は <a href="#d6-python-で入力を作る例">D.6 節</a>）。この付録では、書けるキーをすべて挙げます。
+<strong>書かなかったキーは既定値</strong>を使います。</p>
+<p><strong>単位</strong>: 形状の座標と長さ（<code>points</code>・<code>mesh_size</code>・<code>cathode_mesh_size</code> など）は形状の <code>unit</code>（既定 mm）。そのほかは SI です（電圧 V・電流 A・磁場 T。計算の設定の <code>d_min</code>・<code>d_max</code> は m）。</p>
+<blockquote class="tip"><p><strong>ヒント</strong>: 迷ったら、GUI で作ったモデルを <code>tgun convert</code> で書き出して中を見るのが早道です。例題の
+<code>examples\gun_with_solenoid\gun_with_solenoid.tgunproj</code> には、電場・コイル・磁性体（飽和）がそろっています。</p>
+</blockquote>
+<h3 id="d1-全体の形">D.1 全体の形</h3>
+<pre><code class="language-json">{
+  &quot;schema_version&quot;: &quot;tgun-1.0&quot;,
+  &quot;e_domain&quot;:  { &quot;geometry&quot;: {…}, &quot;electrodes&quot;: […], … },
+  &quot;b_domain&quot;:  { &quot;mode&quot;: &quot;none&quot;, … },
+  &quot;emission&quot;:  { … },
+  &quot;tracking&quot;:  { … },
+  &quot;iteration&quot;: { … }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>キー</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>schema_version</code></td>
+<td>書式の版。必ず <code>&quot;tgun-1.0&quot;</code></td>
+</tr>
+<tr>
+<td><code>e_domain</code></td>
+<td>電場の形状・電極・メッシュ（<a href="#d2-電場-e_domain">D.2 節</a>）</td>
+</tr>
+<tr>
+<td><code>b_domain</code></td>
+<td>磁場の与え方（<a href="#d4-磁場-b_domain">D.4 節</a>）</td>
+</tr>
+<tr>
+<td><code>emission</code>・<code>tracking</code>・<code>iteration</code></td>
+<td>計算の設定（<a href="#d5-計算の設定-emissiontrackingiteration">D.5 節</a>）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="d2-電場-e_domain">D.2 電場: e_domain</h3>
+<table>
+<thead>
+<tr>
+<th>キー</th>
+<th>既定</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>geometry</code></td>
+<td>—</td>
+<td>電場の形状（<a href="#d3-形状-geometry">D.3 節</a>）。必須</td>
+</tr>
+<tr>
+<td><code>electrodes</code></td>
+<td><code>[]</code></td>
+<td>電極の表（下の表）</td>
+</tr>
+<tr>
+<td><code>mesh_order</code></td>
+<td><code>1</code></td>
+<td>要素の次数。今の計算は 1 だけです</td>
+</tr>
+<tr>
+<td><code>cathode_mesh_size</code></td>
+<td><code>null</code></td>
+<td>カソード近傍のメッシュの大きさ（形状の <code>unit</code>）。<code>null</code> なら細かくしません</td>
+</tr>
+<tr>
+<td><code>refine_dist</code></td>
+<td><code>null</code></td>
+<td>細かくする距離（形状の <code>unit</code>）。<code>null</code> なら <code>cathode_mesh_size</code> の 10 倍</td>
+</tr>
+</tbody>
+</table>
+<p>電極の表の 1 行（例 <code>{&quot;name&quot;: &quot;Cathode&quot;, &quot;voltage&quot;: -200000.0, &quot;is_cathode&quot;: true}</code>）:</p>
+<table>
+<thead>
+<tr>
+<th>キー</th>
+<th>既定</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>—</td>
+<td>電極の名前。形状の線の <code>bc_name</code> と同じ名前にします（その線が電極の表面になります）</td>
+</tr>
+<tr>
+<td><code>voltage</code></td>
+<td><code>0.0</code></td>
+<td>電圧 [V]</td>
+</tr>
+<tr>
+<td><code>voltage_expr</code></td>
+<td>—</td>
+<td>電圧の式（省略可）。書くと、形状の <code>variables</code> で評価した値を <code>voltage</code> の代わりに使います</td>
+</tr>
+<tr>
+<td><code>is_cathode</code></td>
+<td><code>false</code></td>
+<td>カソードなら <code>true</code>。<strong>ちょうど 1 つ</strong>の電極を <code>true</code> にします</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>電極の名前は、どれかの線の <code>bc_name</code> に使われている必要があります。</li>
+<li>カソードより電位の高い電極が要ります（加速の電圧が 0 より大きいこと）。</li>
+</ul>
+<h3 id="d3-形状-geometry">D.3 形状: geometry</h3>
+<p>電場（<code>e_domain</code>）と磁場（<code>b_domain</code> の <code>&quot;mode&quot;: &quot;fem&quot;</code>）の形状は同じ書式です。点・線・輪郭・閉領域の 4 段で書きます。座標は (z, r) で、r ≥ 0 の側だけを描きます（軸 r = 0 の上の線も形状に含めます）。</p>
+<pre><code class="language-json">&quot;geometry&quot;: {
+  &quot;schema_version&quot;: &quot;tgun-geom-1.0&quot;,
+  &quot;unit&quot;: &quot;mm&quot;,
+  &quot;mesh_size&quot;: 0.5,
+  &quot;points&quot;:   [[0, 0], [10, 0], [10, 5], [0, 5]],
+  &quot;segments&quot;: [{&quot;id&quot;: 0, &quot;type&quot;: &quot;line&quot;, &quot;point_indices&quot;: [0, 1], &quot;bc_name&quot;: &quot;None&quot;},
+               {&quot;id&quot;: 1, &quot;type&quot;: &quot;line&quot;, &quot;point_indices&quot;: [1, 2], &quot;bc_name&quot;: &quot;Anode&quot;},
+               {&quot;id&quot;: 2, &quot;type&quot;: &quot;line&quot;, &quot;point_indices&quot;: [2, 3], &quot;bc_name&quot;: &quot;None&quot;},
+               {&quot;id&quot;: 3, &quot;type&quot;: &quot;line&quot;, &quot;point_indices&quot;: [3, 0], &quot;bc_name&quot;: &quot;Cathode&quot;}],
+  &quot;loops&quot;:    [{&quot;id&quot;: 0, &quot;segment_ids&quot;: [0, 1, 2, 3]}],
+  &quot;regions&quot;:  [{&quot;id&quot;: 0, &quot;name&quot;: &quot;Vacuum&quot;, &quot;outer_loop_id&quot;: 0, &quot;material_tag&quot;: &quot;vacuum&quot;}]
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>キー</th>
+<th>既定</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>schema_version</code></td>
+<td>—</td>
+<td>必ず <code>&quot;tgun-geom-1.0&quot;</code></td>
+</tr>
+<tr>
+<td><code>unit</code></td>
+<td><code>&quot;mm&quot;</code></td>
+<td>座標と長さの単位（<code>&quot;mm&quot;</code>・<code>&quot;cm&quot;</code>・<code>&quot;m&quot;</code>）</td>
+</tr>
+<tr>
+<td><code>mesh_size</code></td>
+<td><code>5.0</code></td>
+<td>メッシュの大きさ（<code>unit</code>）</td>
+</tr>
+<tr>
+<td><code>points</code></td>
+<td><code>[]</code></td>
+<td>点 <code>[z, r]</code> の並び。番号は 0 から</td>
+</tr>
+<tr>
+<td><code>segments</code></td>
+<td><code>[]</code></td>
+<td>線（下の表）</td>
+</tr>
+<tr>
+<td><code>loops</code></td>
+<td><code>[]</code></td>
+<td>閉じた輪郭: <code>{&quot;id&quot;: 番号, &quot;segment_ids&quot;: [線の id, …]}</code>。線は端点がつながる順に並べます（<code>&quot;orientation&quot;</code> は書かなくてかまいません）</td>
+</tr>
+<tr>
+<td><code>regions</code></td>
+<td><code>[]</code></td>
+<td>閉領域（下の表）</td>
+</tr>
+<tr>
+<td><code>variables</code></td>
+<td><code>[]</code></td>
+<td>変数 <code>[[&quot;名前&quot;, &quot;式&quot;], …]</code>。電極の <code>voltage_expr</code> の評価に使います</td>
+</tr>
+<tr>
+<td><code>settings</code>・<code>point_exprs</code>・<code>mesh_size_expr</code></td>
+<td>—</td>
+<td>計算では使いません（書かなくてかまいません）</td>
+</tr>
+</tbody>
+</table>
+<p>線（<code>segments</code> の 1 行）:</p>
+<table>
+<thead>
+<tr>
+<th>キー</th>
+<th>既定</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>—</td>
+<td>線の番号（重ならない整数）</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>—</td>
+<td><code>&quot;line&quot;</code>（線分）か <code>&quot;arc&quot;</code>（円弧）</td>
+</tr>
+<tr>
+<td><code>point_indices</code></td>
+<td>—</td>
+<td><code>[始点, 終点]</code>（<code>points</code> の番号）</td>
+</tr>
+<tr>
+<td><code>bc_name</code></td>
+<td><code>&quot;None&quot;</code></td>
+<td>境界の名前。電場では電極の名前、磁場では <code>&quot;A0&quot;</code>（A = 0 の外周）。<code>&quot;None&quot;</code> は境界条件なし（閉領域の間の線・自然境界・軸 r = 0）。名前は英字か <code>_</code> で始まり、英数字・<code>_</code>・<code>-</code> だけ</td>
+</tr>
+<tr>
+<td><code>center</code></td>
+<td>—</td>
+<td>円弧だけ: 中心 <code>[z, r]</code></td>
+</tr>
+<tr>
+<td><code>radius</code>・<code>theta1</code>・<code>theta2</code></td>
+<td>—</td>
+<td>円弧だけ（必須）: 半径と、中心から見た始点・終点の角度 [度]。メッシュは端点と中心から作ります</td>
+</tr>
+<tr>
+<td><code>center_expr</code></td>
+<td>—</td>
+<td>計算では使いません（中心の式。書かなくてかまいません）</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>円弧は 180 度より小さくします（それより大きい円弧は 2 本に分けます）。</li>
+</ul>
+<p>閉領域（<code>regions</code> の 1 行）:</p>
+<table>
+<thead>
+<tr>
+<th>キー</th>
+<th>既定</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>—</td>
+<td>閉領域の番号</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>—</td>
+<td>表示の名前</td>
+</tr>
+<tr>
+<td><code>outer_loop_id</code></td>
+<td>—</td>
+<td>外周の輪郭（<code>loops</code> の <code>id</code>）</td>
+</tr>
+<tr>
+<td><code>hole_loop_ids</code></td>
+<td><code>[]</code></td>
+<td>穴の輪郭（電極の中など、計算しない所）</td>
+</tr>
+<tr>
+<td><code>material_tag</code></td>
+<td><code>&quot;vacuum&quot;</code></td>
+<td>材料の名前。<strong>閉領域ごとに別の名前</strong>（英数字と <code>_</code>）。メッシュの面と結果のファイルの名前になります</td>
+</tr>
+<tr>
+<td><code>eps_r</code></td>
+<td><code>1.0</code></td>
+<td>比誘電率（電場）</td>
+</tr>
+<tr>
+<td><code>mu_r</code></td>
+<td><code>1.0</code></td>
+<td>比透磁率（磁場。<code>b_model</code> が <code>&quot;linear&quot;</code> のとき）</td>
+</tr>
+<tr>
+<td><code>current</code></td>
+<td><code>0.0</code></td>
+<td>コイルの総電流 I [A·turn]（磁場）。電流密度は I ÷ 閉領域の面積です</td>
+</tr>
+<tr>
+<td><code>b_model</code></td>
+<td><code>&quot;linear&quot;</code></td>
+<td>磁性体のモデル。<code>&quot;fk&quot;</code> で飽和あり（Fröhlich–Kennelly。<a href="#66-磁性体の飽和fröhlichkennelly-モデル">6.6 節</a>）</td>
+</tr>
+<tr>
+<td><code>fk_js</code>・<code>fk_chi0</code></td>
+<td>—</td>
+<td><code>b_model</code> が <code>&quot;fk&quot;</code> のとき（必須）: 飽和磁化 Js [T] と初期磁化率 χ0</td>
+</tr>
+<tr>
+<td><code>mesh_size</code></td>
+<td>全体</td>
+<td>この閉領域のメッシュの大きさ（<code>unit</code>。<a href="#7-メッシュを作る">7 章</a>）</td>
+</tr>
+<tr>
+<td><code>eps_r_expr</code>・<code>mu_r_expr</code>・<code>current_expr</code>・<code>fk_js_expr</code>・<code>fk_chi0_expr</code></td>
+<td>—</td>
+<td>計算では使いません（値は数値の欄を使います）</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>電場の形状は、ビームの飛ぶ真空の閉領域で作り、電極はその外か穴にして、電極の表面の線に電極の名前を付けます。</li>
+<li>磁場の形状は、コイル・磁性体・空気の閉領域で作り、外周の線を <code>&quot;A0&quot;</code> にします。</li>
+</ul>
+<h3 id="d4-磁場-b_domain">D.4 磁場: b_domain</h3>
+<table>
+<thead>
+<tr>
+<th>キー</th>
+<th>既定</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mode</code></td>
+<td><code>&quot;none&quot;</code></td>
+<td><code>&quot;none&quot;</code>（磁場なし）・<code>&quot;fem&quot;</code>（コイルと磁性体から計算）・<code>&quot;import&quot;</code>（磁場マップを読む）</td>
+</tr>
+<tr>
+<td><code>geometry</code></td>
+<td><code>null</code></td>
+<td><code>&quot;fem&quot;</code> の形状（<a href="#d3-形状-geometry">D.3 節</a>）。電流（<code>current</code> ≠ 0）の閉領域が 1 つ以上要ります</td>
+</tr>
+<tr>
+<td><code>import_file</code></td>
+<td><code>null</code></td>
+<td><code>&quot;import&quot;</code> の磁場マップ。<code>.h5</code>（<code>/bmap</code>）か 4 列のテキスト（z r Bz Br、SI）。相対パスは <code>.tgunproj</code> のフォルダから</td>
+</tr>
+<tr>
+<td><code>grid</code></td>
+<td><code>{&quot;nz&quot;: 201, &quot;nr&quot;: 101}</code></td>
+<td><code>&quot;fem&quot;</code> の磁場を、計算の格子に写すときの z・r の点数（磁場の形状の範囲全体）</td>
+</tr>
+<tr>
+<td><code>nonlinear</code></td>
+<td><code>{}</code></td>
+<td>飽和の材料があるときの計算の設定: <code>tol</code>（既定 1e-8）・<code>max_iter</code>（既定 50）</td>
+</tr>
+</tbody>
+</table>
+<p>軸上の磁場（2 列 z Bz）や DGUN の <code>mag.dat</code> は、<code>tgun import-b</code> で <code>.h5</code> にしてから <code>import_file</code> に書きます（<a href="#b6-取り込み-import-dgun-と-import-b">B.6 節</a>）。</p>
+<pre><code class="language-json">&quot;b_domain&quot;: {&quot;mode&quot;: &quot;import&quot;, &quot;import_file&quot;: &quot;bmap.h5&quot;}
+</code></pre>
+<h3 id="d5-計算の設定-emissiontrackingiteration">D.5 計算の設定: emission・tracking・iteration</h3>
+<p>3 つの辞書は計算のときに 1 つにまとめて読むので、<strong>キーはどの辞書に書いても同じ意味</strong>です（表の「置く所」は GUI が書く所）。書かなかったキーは既定値です。知らないキーは <code>警告: 未知の設定キーを無視します: …</code> と出して無視するので、綴りの誤りに気を付けてください。GUI の欄（<a href="#83-計算の設定">8.3 節</a>）との対応も挙げます（「—」は画面に無く、ファイルでだけ変えられる設定）。</p>
+<table>
+<thead>
+<tr>
+<th>キー</th>
+<th>置く所</th>
+<th>既定</th>
+<th>内容</th>
+<th>GUI の欄</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>d_factor</code></td>
+<td>emission</td>
+<td><code>1.0</code></td>
+<td>仮想カソードまでの距離 d = カソードのメッシュの辺の長さ × これ</td>
+<td>仮想カソード距離の係数</td>
+</tr>
+<tr>
+<td><code>d_min</code></td>
+<td>emission</td>
+<td><code>null</code></td>
+<td>d の下限 [m]（<code>null</code> は制限なし）</td>
+<td>下限</td>
+</tr>
+<tr>
+<td><code>d_max</code></td>
+<td>emission</td>
+<td><code>null</code></td>
+<td>d の上限 [m]（<code>null</code> は制限なし）</td>
+<td>上限</td>
+</tr>
+<tr>
+<td><code>eps_start</code></td>
+<td>emission</td>
+<td><code>0.05</code></td>
+<td>粒子を置く位置（カソード面から d × これ。0〜1）</td>
+<td>粒子の初期位置（d 比）</td>
+</tr>
+<tr>
+<td><code>dt_safety</code></td>
+<td>tracking</td>
+<td><code>0.3</code></td>
+<td>時間刻み = これ × メッシュの辺の長さ ÷ 最大の速さ</td>
+<td>時間刻みの安全係数</td>
+</tr>
+<tr>
+<td><code>max_steps</code></td>
+<td>tracking</td>
+<td><code>20000</code></td>
+<td>粒子 1 本の追跡のステップの上限</td>
+<td>最大ステップ数</td>
+</tr>
+<tr>
+<td><code>save_every</code></td>
+<td>tracking</td>
+<td><code>5</code></td>
+<td>軌跡を保存する間隔（ステップ）</td>
+<td>軌跡の保存間隔</td>
+</tr>
+<tr>
+<td><code>self_field</code></td>
+<td>tracking</td>
+<td><code>true</code></td>
+<td>ビーム電流が作る自己磁場 Bθ を追跡に入れる</td>
+<td>自己磁場</td>
+</tr>
+<tr>
+<td><code>self_field_nz</code>・<code>self_field_nr</code></td>
+<td>tracking</td>
+<td><code>100</code>・<code>50</code></td>
+<td>自己磁場を集計する格子の分割数</td>
+<td>自己磁場の格子 nz / nr</td>
+</tr>
+<tr>
+<td><code>alpha</code></td>
+<td>iteration</td>
+<td><code>0.4</code></td>
+<td>空間電荷の緩和係数 α（0 &lt; α ≤ 1。メッシュが細かいほど小さく）</td>
+<td>緩和係数 α</td>
+</tr>
+<tr>
+<td><code>alpha_J</code></td>
+<td>iteration</td>
+<td><code>null</code></td>
+<td>放出電流密度 J の緩和係数（<code>null</code> は α と同じ）</td>
+<td>電流の緩和係数 α_J</td>
+</tr>
+<tr>
+<td><code>max_iter</code></td>
+<td>iteration</td>
+<td><code>300</code></td>
+<td>反復の上限</td>
+<td>最大反復回数</td>
+</tr>
+<tr>
+<td><code>tol_I</code>・<code>tol_J</code></td>
+<td>iteration</td>
+<td><code>0.001</code></td>
+<td>電流 I・放出電流密度 J の残差のしきい値</td>
+<td>収束判定 tol_I / tol_J</td>
+</tr>
+<tr>
+<td><code>tol_rho</code></td>
+<td>iteration</td>
+<td><code>0.001</code></td>
+<td>空間電荷の残差のしきい値（<code>0</code> か <code>null</code> で判定に使わない）</td>
+<td>収束判定 tol_ρ</td>
+</tr>
+<tr>
+<td><code>diverge_warmup</code></td>
+<td>iteration</td>
+<td><code>null</code></td>
+<td>発散の検知を始めない立ち上がりの反復数（<code>null</code> は自動 = 3 と 1/α_J の切り上げの大きいほう）</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>diverge_factor</code></td>
+<td>iteration</td>
+<td><code>2.0</code></td>
+<td>電流の変化（<code>[iter]</code> の行の <code>dI</code>）が 3 回続けて増え、最新の値が 2 回前のこの倍を超えたら、発散とみなして α を半分にする</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>diverge_skip_converged</code></td>
+<td>iteration</td>
+<td><code>true</code></td>
+<td>電流の変化が tol_I より小さい反復では発散を検知しない</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>alpha_recover_after</code></td>
+<td>iteration</td>
+<td><code>10</code></td>
+<td>空間電荷の残差がこの回数続けて減ったら α を 2 倍に戻す（上限は <code>alpha</code>。<code>null</code> で戻さない）</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>コマンドの <code>--max-iter</code>・<code>--alpha</code>（<a href="#b4-計算する-runsolve-esolve-bmesh">B.4 節</a>）は、ファイルの <code>max_iter</code>・<code>alpha</code> より優先します。</p>
+<h3 id="d6-python-で入力を作る例">D.6 Python で入力を作る例</h3>
+<p>平板のダイオード（カソードとアノードの間隔 <code>gap</code>、半径 5 mm、10 kV）の入力を Python で作り、間隔を変えて計算します（Python の標準ライブラリだけで動きます）。</p>
+<pre><code class="language-python">import json
+import subprocess
+
+TGUN = &quot;tgun&quot;                    # 配布版では r&quot;C:\TGUN\TGUN.exe&quot;
+
+
+def diode(gap_mm: float, radius_mm: float, va: float) -&gt; dict:
+    &quot;&quot;&quot;平板のダイオード: カソード（z = 0）とアノード（z = gap）、半径 radius の円柱の中を計算する.&quot;&quot;&quot;
+    pts = [[0.0, 0.0], [gap_mm, 0.0], [gap_mm, radius_mm], [0.0, radius_mm]]
+    bcs = [&quot;None&quot;, &quot;Anode&quot;, &quot;None&quot;, &quot;Cathode&quot;]          # 軸 r = 0・アノード・外周（自然境界）・カソード
+    segs = [{&quot;id&quot;: i, &quot;type&quot;: &quot;line&quot;, &quot;point_indices&quot;: [i, (i + 1) % 4], &quot;bc_name&quot;: bcs[i]} for i in range(4)]
+    geometry = {&quot;schema_version&quot;: &quot;tgun-geom-1.0&quot;, &quot;unit&quot;: &quot;mm&quot;, &quot;mesh_size&quot;: 0.5,
+                &quot;points&quot;: pts, &quot;segments&quot;: segs,
+                &quot;loops&quot;: [{&quot;id&quot;: 0, &quot;segment_ids&quot;: [0, 1, 2, 3]}],
+                &quot;regions&quot;: [{&quot;id&quot;: 0, &quot;name&quot;: &quot;Vacuum&quot;, &quot;outer_loop_id&quot;: 0, &quot;material_tag&quot;: &quot;vacuum&quot;}]}
+    return {&quot;schema_version&quot;: &quot;tgun-1.0&quot;,
+            &quot;e_domain&quot;: {&quot;geometry&quot;: geometry,
+                         &quot;electrodes&quot;: [{&quot;name&quot;: &quot;Cathode&quot;, &quot;voltage&quot;: 0.0, &quot;is_cathode&quot;: True},
+                                        {&quot;name&quot;: &quot;Anode&quot;, &quot;voltage&quot;: va, &quot;is_cathode&quot;: False}]},
+            &quot;b_domain&quot;: {&quot;mode&quot;: &quot;none&quot;},
+            &quot;tracking&quot;: {&quot;self_field&quot;: False},
+            &quot;iteration&quot;: {&quot;alpha&quot;: 0.4}}
+
+
+for gap in (8.0, 10.0, 12.0):
+    name = f&quot;diode_{gap:g}mm&quot;
+    with open(f&quot;{name}.tgunproj&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+        json.dump(diode(gap, 5.0, 10e3), f, indent=1)
+    out = subprocess.run([TGUN, &quot;run&quot;, &quot;-p&quot;, f&quot;{name}.tgunproj&quot;, &quot;-o&quot;, f&quot;{name}.h5&quot;],
+                         capture_output=True, text=True)
+    last = out.stdout.strip().splitlines()[-1]          # I_total = 1.866170e+00 A (converged)
+    print(f&quot;gap = {gap:g} mm: {last}&quot;)
+</code></pre>
+<pre><code>gap = 8 mm: I_total = 2.924790e+00 A (converged)
+gap = 10 mm: I_total = 1.866170e+00 A (converged)
+gap = 12 mm: I_total = 1.292666e+00 A (converged)
+</code></pre>
+<p>空間電荷制限の平板のダイオードの電流は、間隔の 2 乗に反比例します（Child–Langmuir 則）。電流 × 間隔² は 187.2・186.6・186.1
+（A·mm²）で、0.6% 以内でそろっています。</p>
+<footer>TGUN 3.0.0b3 のユーザーマニュアル（2026-12-01 に作成）</footer>
 </article></main>
 <button id="top" type="button" title="先頭へ">↑</button>
 <div id="zoom"><img alt=""></div>

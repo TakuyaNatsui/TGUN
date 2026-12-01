@@ -85,7 +85,7 @@ footer { color: var(--muted); font-size: .85em; margin-top: 3em; padding-top: 1e
 <body>
 <button id="menu" type="button">☰ Contents</button>
 <nav id="toc">
-<div class="brand"><b>TGUN</b><span>User Manual / Version 3.0.0b2</span></div>
+<div class="brand"><b>TGUN</b><span>User Manual / Version 3.0.0b3</span></div>
 <ul>
 <li class="h2" data-chapter="1-what-tgun-can-do"><a href="#1-what-tgun-can-do">1. What TGUN can do</a></li>
 <li class="h3" data-chapter="1-what-tgun-can-do"><a href="#axial-symmetry-and-coordinates">Axial symmetry and coordinates</a></li>
@@ -169,6 +169,13 @@ footer { color: var(--muted); font-size: .85em; margin-top: 3em; padding-top: 1e
 <li class="h3" data-chapter="appendix-b-command-line-cli"><a href="#b9-script-example-matching-a-target-automatic-adjustment-of-perveance">B.9 Script example: matching a target (automatic adjustment of perveance)</a></li>
 <li class="h3" data-chapter="appendix-b-command-line-cli"><a href="#b10-other-commands">B.10 Other commands</a></li>
 <li class="h2" data-chapter="appendix-c-for-users-moving-from-version-2"><a href="#appendix-c-for-users-moving-from-version-2">Appendix C For users moving from Version 2</a></li>
+<li class="h2" data-chapter="appendix-d-format-of-the-cli-input-tgunproj"><a href="#appendix-d-format-of-the-cli-input-tgunproj">Appendix D Format of the CLI input (.tgunproj)</a></li>
+<li class="h3" data-chapter="appendix-d-format-of-the-cli-input-tgunproj"><a href="#d1-overall-structure">D.1 Overall structure</a></li>
+<li class="h3" data-chapter="appendix-d-format-of-the-cli-input-tgunproj"><a href="#d2-electric-field-e_domain">D.2 Electric field: e_domain</a></li>
+<li class="h3" data-chapter="appendix-d-format-of-the-cli-input-tgunproj"><a href="#d3-geometry-geometry">D.3 Geometry: geometry</a></li>
+<li class="h3" data-chapter="appendix-d-format-of-the-cli-input-tgunproj"><a href="#d4-magnetic-field-b_domain">D.4 Magnetic field: b_domain</a></li>
+<li class="h3" data-chapter="appendix-d-format-of-the-cli-input-tgunproj"><a href="#d5-calculation-settings-emission-tracking-iteration">D.5 Calculation settings: emission, tracking, iteration</a></li>
+<li class="h3" data-chapter="appendix-d-format-of-the-cli-input-tgunproj"><a href="#d6-example-writing-the-input-with-python">D.6 Example: writing the input with Python</a></li>
 </ul>
 </nav>
 <main><article>
@@ -1040,6 +1047,9 @@ In this case, &quot;Magnetic Only&quot; calculations and the magnetic field mesh
 <li><strong>Reordering</strong>: select a row in the region table and move it up or down with <strong>↑ ↓</strong> below the table. This is used, for example, to line up coils in order.
 It changes only the display order and does not affect the calculation (the check before running uses the same order).</li>
 <li><strong>Name</strong>: when a region is selected, you can give it a name in the field below the table.</li>
+<li><strong>Mesh size</strong>: when a region is selected, you can set a mesh size for that region only in the &quot;Mesh size&quot; field below the table (both the electric and the magnetic field; for example <code>0.2 mm</code>; a number or a parameter expression, and a bare number is in mm). If the field is blank (or <code>0 mm</code>), the overall size from the Mesh tab is used.
+The size can be finer or coarser than the overall size. Use it to make the mesh fine only inside a magnetic material or where the beam passes, or to make the air far away coarse.
+A region with its own size shows &quot;mesh 0.2 mm&quot; in the value column of the table. The field does not appear for kinds outside the calculation domain (electrode region, not computed) (<a href="#7-generating-the-mesh">chapter 7</a>).</li>
 <li><strong>Check</strong>: the result of checking the current geometry and physics settings is always shown at the bottom of the panel on the right. If there are no problems, it shows &quot;No problems.&quot; The main items are:
 <ul>
 <li>Electric field: no cathode, or two or more cathodes; an electrode region with no electrode selected</li>
@@ -1063,7 +1073,7 @@ It changes only the display order and does not affect the calculation (the check
 <li>Enter the values of &quot;Saturation magnetization Js&quot; and &quot;Initial susceptibility χ0&quot; in the panel on the right (a number or a parameter expression).</li>
 <li>The B–H curve for the values you entered appears below. The red dot is the guide to the knee, and the dashed line is Js. The H axis is on a logarithmic scale (turn off &quot;Show the H axis on a log scale&quot; to get a linear scale). Compare the curve with a catalog or measured B–H curve to check that the values are reasonable.</li>
 </ol>
-<figure><img loading="lazy" width="437" height="935" src="manual_images_en/sat_panel.png" alt="Right panel for the magnetic field (values for the saturable material and the B–H curve)" /><figcaption>Right panel for the magnetic field (values for the saturable material and the B–H curve)</figcaption></figure>
+<figure><img loading="lazy" width="437" height="965" src="manual_images_en/sat_panel.png" alt="Right panel for the magnetic field (values for the saturable material and the B–H curve)" /><figcaption>Right panel for the magnetic field (values for the saturable material and the B–H curve)</figcaption></figure>
 <p><strong>Fitting the values from a B–H curve (Kennelly plot)</strong></p>
 <p>In this model, H / M is a linear function of H (H / M = 1/χ0 + H/Ms). From a measured B–H curve, compute M = B/μ0 − H, plot H on the horizontal axis and H/M on the vertical axis, and draw a straight line through the points. Then:</p>
 <ul>
@@ -1119,6 +1129,7 @@ The summary shows &quot;Magnetic material saturation: converged in N nonlinear i
 </tr>
 </tbody>
 </table>
+<p><strong>Size per region</strong>: on the Physics tab you can set a mesh size for each closed region (<a href="#65-region-table-and-checks">section 6.5</a>). Regions without their own size use the &quot;Size&quot; above. A boundary between two regions gets the finer of the two sizes. It can be used together with the refinement near the cathode (near the cathode, the finer of the two applies). The sizes are listed in the check before running as &quot;Mesh size per region&quot;.</p>
 <p>A value entered in a field takes effect when you press Enter or move to another field. Even if you enter a value and press a ribbon button such as &quot;Generate&quot; without pressing Enter, generation starts after that value has taken effect.</p>
 <p>Fields for the mesh with the cathode-area refinement (example of a DGUN import):</p>
 <figure><img loading="lazy" width="437" height="241" src="manual_images_en/mesh_panel_refine.png" alt="Refinement near the cathode" /><figcaption>Refinement near the cathode</figcaption></figure>
@@ -2053,12 +2064,13 @@ tgun beam -i work\gun.h5 --what summary
 </tr>
 </tbody>
 </table>
-<p>The calculation commands read <code>.tgunproj</code>. There are four ways to get a <code>.tgunproj</code> file.</p>
+<p>The calculation commands read <code>.tgunproj</code>. There are five ways to get a <code>.tgunproj</code> file.</p>
 <ol>
 <li><strong>Make it from a model with <code>tgun convert</code></strong> (<a href="#b3-creating-input-from-a-model-params-and-convert">Section B.3</a>). You can make it without opening the GUI, and you can also change parameters.</li>
 <li>Make it in the GUI with <code>&quot;File&quot; &gt; &quot;Export&quot; &gt; &quot;Input for the CLI (.tgunproj)...&quot;</code> (<a href="#105-exporting-input-for-the-cli">Section 10.5</a>).</li>
 <li><code>model.tgunproj</code> in the folder of a result calculated in the GUI (the input used for that calculation itself; <a href="#b7-reproducing-the-gui-calculation">Section B.7</a>).</li>
 <li>Make it from a DGUN input with <code>tgun import-dgun</code> (<a href="#b6-import-import-dgun-and-import-b">Section B.6</a>).</li>
+<li>Write the JSON directly from a program such as Python (for a list of the keys you can write and an example, see <a href="#appendix-d-format-of-the-cli-input-tgunproj">Appendix D</a>).</li>
 </ol>
 <blockquote class="warn"><p><strong>Note</strong>: To load a <code>.tgunproj</code> into the GUI, use &quot;Import&quot; instead of &quot;Open&quot;
 (<a href="#101-importing-version-2--1-projects">Section 10.1</a>). A <code>.tgunproj</code> has no expressions or parameters, so
@@ -2230,7 +2242,7 @@ I_total = 7.686871e+01 A (converged)
 </tr>
 </tbody>
 </table>
-<p>The calculation settings (α, tolerances, the upper limit of iterations, the time step of the trajectories, and so on) are written in the input. The calculation settings of the model (<a href="#83-calculation-settings">Section 8.3</a>) are carried over as they are by <code>convert</code>. To change settings other than <code>--max-iter</code> and <code>--alpha</code>, change the settings of the model on the &quot;Calculation&quot; tab in the GUI, save it, and run <code>convert</code> again.</p>
+<p>The calculation settings (α, tolerances, the upper limit of iterations, the time step of the trajectories, and so on) are written in the input. The calculation settings of the model (<a href="#83-calculation-settings">Section 8.3</a>) are carried over as they are by <code>convert</code>. To change settings other than <code>--max-iter</code> and <code>--alpha</code>, change the settings of the model on the &quot;Calculation&quot; tab in the GUI, save it, and run <code>convert</code> again. You can also rewrite the <code>emission</code>, <code>tracking</code>, and <code>iteration</code> sections of the <code>.tgunproj</code> directly (for a list of the keys, see <a href="#d5-calculation-settings-emission-tracking-iteration">Section D.5</a>. Some settings are not shown on the screen).</p>
 <h3 id="b5-viewing-results-info-plot-export-and-beam">B.5 Viewing results: info, plot, export and beam</h3>
 <p>Every command takes the result file (<code>.h5</code>) with <code>-i</code>. You can use it not only for results calculated on the command line, but also for <strong>results calculated in the GUI</strong> (for example <code>results\0001-run\result.h5</code> in the data folder of the model; <a href="#11-saving-and-folder-structure">Chapter 11</a>).</p>
 <p><strong>info - list of contents</strong></p>
@@ -2472,9 +2484,57 @@ exit Ekin    = 194909 eV (mean)
 </table>
 <p>The <code>.tgunproj</code> file created can be calculated as it is with <code>tgun run -p</code>. To see the geometry and settings in the GUI, use &quot;File&quot; &gt; &quot;Import&quot; &gt; &quot;DGUN Input...&quot; in the GUI (<a href="#102-importing-dgun-input">Section 10.2</a>). It performs the same conversion and saves the result as a model.</p>
 <p><strong>Converting a field map to .h5</strong></p>
-<pre><code class="language-bash">tgun import-b --file bmap.txt -o bmap.h5
+<pre><code class="language-bash">tgun import-b --file bmap.txt -o bmap.h5          # 4 columns (z r Bz Br, SI) on a grid
+tgun import-b --file axis.txt -o bmap.h5          # 2 columns of Bz on the axis (z [m], Bz [T])
+tgun import-b --file axis_mm_G.txt --z-unit mm --b-unit G --rmax 20 -o bmap.h5
 </code></pre>
-<p>Converts a text field map to the TGUN field map format (<code>.h5</code>). The GUI's &quot;Import Field Map&quot; (<a href="#103-importing-a-magnetic-field-map">Section 10.3</a>) does the same conversion and registers the map in the model.</p>
+<p>Converts external magnetic field data to the TGUN field map format (<code>.h5</code>). The format is decided by the file extension and the number of columns (you can also give it with <code>--format</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--file</code></td>
+<td>The source file. Required</td>
+</tr>
+<tr>
+<td><code>-o</code></td>
+<td>Output (<code>.h5</code>). Required</td>
+</tr>
+<tr>
+<td><code>--format</code></td>
+<td>Format of the source. <code>auto</code> (default), <code>h5</code> (a TGUN field map, or the result of a field-only calculation), <code>map-txt</code> (4 columns z r Bz Br, SI), <code>axis</code> (2 columns z Bz on the axis), <code>magdat</code> (DGUN's <code>mag.dat</code>; z [mm], b [G]). <code>auto</code> uses h5 for a <code>.h5</code> file, magdat for lines of the form <code>z= … b= …</code>, map-txt for 4 columns, and axis for 2 columns</td>
+</tr>
+<tr>
+<td><code>--z-unit</code></td>
+<td>Unit of z for axis: <code>m</code> (default), <code>cm</code> or <code>mm</code></td>
+</tr>
+<tr>
+<td><code>--b-unit</code></td>
+<td>Unit of Bz for axis: <code>T</code> (default), <code>mT</code> or <code>G</code></td>
+</tr>
+<tr>
+<td><code>--rmax</code></td>
+<td>Upper limit of r [mm] for the on-axis field to be expanded into a map (default 35; axis and magdat. Same as <code>import-dgun</code>)</td>
+</tr>
+<tr>
+<td><code>--nr</code></td>
+<td>Number of r points (default 71; axis and magdat)</td>
+</tr>
+</tbody>
+</table>
+<p>For the on-axis field (axis and magdat), the program uses the second-order paraxial expansion Bz(z, r) = Bz0 − (r²/4)·Bz0'' and Br(z, r) = −(r/2)·Bz0' to make a two-dimensional map for 0 ≤ r ≤ rmax (the same as the GUI's &quot;Import Field Map&quot; and <code>import-dgun</code>). The expansion is correct only for r well below the length of the field change (such as the radius of a coil), so make <code>--rmax</code> a little larger than the range the beam passes through. Outside the map (z outside the range of the file, or r &gt; rmax) the field is 0. The order of the rows does not matter (they are sorted by z). Lines that begin with <code>#</code> are read as comments and skipped.</p>
+<pre><code>axis profile: axis.txt (z [m], Bz [T])
+  z = -200 .. 200 mm, 801 pts / r = 0 .. 35 mm, 71 pts
+  Bz max = 0.0125664 T (paraxial expansion)
+B map imported: axis.txt -&gt; bmap.h5
+</code></pre>
+<p>If the range of z is more than 5 m, or the largest |Bz| is more than 20 T, a unit may have been forgotten (a file written in mm or G). In that case the program prints a <code>Note:</code> line that suggests <code>--z-unit mm</code> and <code>--b-unit G</code>.</p>
+<p>To use the <code>.h5</code> in a calculation, set <code>b_domain</code> in the <code>.tgunproj</code> to <code>{&quot;mode&quot;: &quot;import&quot;, &quot;import_file&quot;: &quot;bmap.h5&quot;}</code> (a file next to the input can be written by its name only; <a href="#d4-magnetic-field-b_domain">Section D.4</a>). The GUI's &quot;Import Field Map&quot; (<a href="#103-importing-a-magnetic-field-map">Section 10.3</a>) does the same thing and registers the map in the model.</p>
 <h3 id="b7-reproducing-the-gui-calculation">B.7 Reproducing the GUI calculation</h3>
 <p>When you calculate in the GUI, the input <code>model.tgunproj</code> used for that calculation is placed in the result folder (for example <code>results\0001-run\</code> in the data folder of the model). The same calculation command (for example <code>tgun run -p model.tgunproj -o result.h5</code>) is recorded in <code>command.log</code> in the data folder. Running that command in the result folder reproduces the same calculation (use a different name for <code>-o</code> so that the earlier result is not overwritten).</p>
 <pre><code class="language-bash">cd gun.tgun.data\results\0001-run
@@ -2640,14 +2700,561 @@ To see the Python traceback for a bug report, run the command with the environme
 <tr>
 <td>Screen language</td>
 <td>Japanese / English</td>
-<td>Japanese</td>
+<td>Japanese / English (&quot;File&quot; → &quot;Language...&quot;)</td>
 </tr>
 </tbody>
 </table>
 <p><strong>To use a Version 2 project</strong>: import it with &quot;File&quot; &gt; &quot;Import&quot; &gt; &quot;TGUN v2 / v1 Project...&quot;, and save it as <code>.tgun</code> (<a href="#101-importing-version-2--1-projects">Section 10.1</a>). The original project is not changed.
 Meshes and calculation results are not carried over, so run the calculation again.</p>
 <p><strong>Not yet in Version 3</strong>: there is no function yet to open and display result files outside a project (<code>.h5</code> files calculated with the CLI).</p>
-<footer>TGUN 3.0.0b2 User Manual (built on 2026-11-28)</footer>
+<hr />
+<h2 id="appendix-d-format-of-the-cli-input-tgunproj">Appendix D Format of the CLI input (.tgunproj)</h2>
+<p>The CLI input <code>.tgunproj</code> is a single UTF-8 JSON file. Usually you make it with <code>tgun convert</code> or with the GUI export
+(<a href="#b2-two-kinds-of-files-model-file-tgun-and-input-for-the-cli-tgunproj">Section B.2</a>), but you can also write it directly in a program such as Python
+(for example, to build electrode shapes from expressions or to sweep settings; see <a href="#d6-example-writing-the-input-with-python">Section D.6</a> for an example).
+This appendix lists all the keys you can write.
+<strong>Keys that you do not write take their default values.</strong></p>
+<p><strong>Units</strong>: The coordinates and lengths of the geometry (<code>points</code>, <code>mesh_size</code>, <code>cathode_mesh_size</code>, and so on) are in the geometry's <code>unit</code> (default mm). Everything else is SI (voltage V, current A, magnetic field T; <code>d_min</code> and <code>d_max</code> in the calculation settings are in m).</p>
+<blockquote class="tip"><p><strong>Tip</strong>: If you are not sure, the quickest way is to export a model made in the GUI with <code>tgun convert</code> and look inside it. The example
+<code>examples\gun_with_solenoid\gun_with_solenoid.tgunproj</code> contains an electric field, a coil and a saturable magnetic material.</p>
+</blockquote>
+<h3 id="d1-overall-structure">D.1 Overall structure</h3>
+<pre><code class="language-json">{
+  &quot;schema_version&quot;: &quot;tgun-1.0&quot;,
+  &quot;e_domain&quot;:  { &quot;geometry&quot;: {…}, &quot;electrodes&quot;: […], … },
+  &quot;b_domain&quot;:  { &quot;mode&quot;: &quot;none&quot;, … },
+  &quot;emission&quot;:  { … },
+  &quot;tracking&quot;:  { … },
+  &quot;iteration&quot;: { … }
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>schema_version</code></td>
+<td>Version of the format. Always <code>&quot;tgun-1.0&quot;</code></td>
+</tr>
+<tr>
+<td><code>e_domain</code></td>
+<td>Geometry, electrodes and mesh of the electric field (<a href="#d2-electric-field-e_domain">Section D.2</a>)</td>
+</tr>
+<tr>
+<td><code>b_domain</code></td>
+<td>How the magnetic field is given (<a href="#d4-magnetic-field-b_domain">Section D.4</a>)</td>
+</tr>
+<tr>
+<td><code>emission</code>, <code>tracking</code>, <code>iteration</code></td>
+<td>Calculation settings (<a href="#d5-calculation-settings-emission-tracking-iteration">Section D.5</a>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="d2-electric-field-e_domain">D.2 Electric field: e_domain</h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>geometry</code></td>
+<td>—</td>
+<td>Geometry of the electric field (<a href="#d3-geometry-geometry">Section D.3</a>). Required</td>
+</tr>
+<tr>
+<td><code>electrodes</code></td>
+<td><code>[]</code></td>
+<td>Table of electrodes (the table below)</td>
+</tr>
+<tr>
+<td><code>mesh_order</code></td>
+<td><code>1</code></td>
+<td>Order of the elements. The current calculation uses only 1</td>
+</tr>
+<tr>
+<td><code>cathode_mesh_size</code></td>
+<td><code>null</code></td>
+<td>Mesh size near the cathode (in the geometry's <code>unit</code>). <code>null</code> means the mesh is not refined</td>
+</tr>
+<tr>
+<td><code>refine_dist</code></td>
+<td><code>null</code></td>
+<td>Distance over which the mesh is refined (in the geometry's <code>unit</code>). <code>null</code> means 10 times <code>cathode_mesh_size</code></td>
+</tr>
+</tbody>
+</table>
+<p>One row of the electrode table (for example <code>{&quot;name&quot;: &quot;Cathode&quot;, &quot;voltage&quot;: -200000.0, &quot;is_cathode&quot;: true}</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>—</td>
+<td>Name of the electrode. Use the same name as the <code>bc_name</code> of a line of the geometry (that line becomes the surface of the electrode)</td>
+</tr>
+<tr>
+<td><code>voltage</code></td>
+<td><code>0.0</code></td>
+<td>Voltage [V]</td>
+</tr>
+<tr>
+<td><code>voltage_expr</code></td>
+<td>—</td>
+<td>Voltage expression (optional). If written, the value evaluated with the <code>variables</code> of the geometry is used instead of <code>voltage</code></td>
+</tr>
+<tr>
+<td><code>is_cathode</code></td>
+<td><code>false</code></td>
+<td><code>true</code> for the cathode. Set <strong>exactly one</strong> electrode to <code>true</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The electrode name must be used as the <code>bc_name</code> of some line of the geometry.</li>
+<li>There must be an electrode at a higher potential than the cathode (the accelerating voltage must be greater than 0).</li>
+</ul>
+<h3 id="d3-geometry-geometry">D.3 Geometry: geometry</h3>
+<p>The geometry for the electric field (<code>e_domain</code>) and for the magnetic field (<code>b_domain</code> with <code>&quot;mode&quot;: &quot;fem&quot;</code>) has the same format.
+It is written in four levels: points, segments, loops and regions. The coordinates are (z, r), and only the side r ≥ 0 is drawn
+(lines on the axis r = 0 are also included in the geometry).</p>
+<pre><code class="language-json">&quot;geometry&quot;: {
+  &quot;schema_version&quot;: &quot;tgun-geom-1.0&quot;,
+  &quot;unit&quot;: &quot;mm&quot;,
+  &quot;mesh_size&quot;: 0.5,
+  &quot;points&quot;:   [[0, 0], [10, 0], [10, 5], [0, 5]],
+  &quot;segments&quot;: [{&quot;id&quot;: 0, &quot;type&quot;: &quot;line&quot;, &quot;point_indices&quot;: [0, 1], &quot;bc_name&quot;: &quot;None&quot;},
+               {&quot;id&quot;: 1, &quot;type&quot;: &quot;line&quot;, &quot;point_indices&quot;: [1, 2], &quot;bc_name&quot;: &quot;Anode&quot;},
+               {&quot;id&quot;: 2, &quot;type&quot;: &quot;line&quot;, &quot;point_indices&quot;: [2, 3], &quot;bc_name&quot;: &quot;None&quot;},
+               {&quot;id&quot;: 3, &quot;type&quot;: &quot;line&quot;, &quot;point_indices&quot;: [3, 0], &quot;bc_name&quot;: &quot;Cathode&quot;}],
+  &quot;loops&quot;:    [{&quot;id&quot;: 0, &quot;segment_ids&quot;: [0, 1, 2, 3]}],
+  &quot;regions&quot;:  [{&quot;id&quot;: 0, &quot;name&quot;: &quot;Vacuum&quot;, &quot;outer_loop_id&quot;: 0, &quot;material_tag&quot;: &quot;vacuum&quot;}]
+}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>schema_version</code></td>
+<td>—</td>
+<td>Must be <code>&quot;tgun-geom-1.0&quot;</code></td>
+</tr>
+<tr>
+<td><code>unit</code></td>
+<td><code>&quot;mm&quot;</code></td>
+<td>Unit of coordinates and lengths (<code>&quot;mm&quot;</code>, <code>&quot;cm&quot;</code>, <code>&quot;m&quot;</code>)</td>
+</tr>
+<tr>
+<td><code>mesh_size</code></td>
+<td><code>5.0</code></td>
+<td>Mesh size (in <code>unit</code>)</td>
+</tr>
+<tr>
+<td><code>points</code></td>
+<td><code>[]</code></td>
+<td>Points <code>[z, r]</code> in order. Numbering starts at 0</td>
+</tr>
+<tr>
+<td><code>segments</code></td>
+<td><code>[]</code></td>
+<td>Segments (the table below)</td>
+</tr>
+<tr>
+<td><code>loops</code></td>
+<td><code>[]</code></td>
+<td>Closed contours: <code>{&quot;id&quot;: number, &quot;segment_ids&quot;: [segment ids, …]}</code>. Arrange the segments in the order in which their end points connect (<code>&quot;orientation&quot;</code> may be omitted)</td>
+</tr>
+<tr>
+<td><code>regions</code></td>
+<td><code>[]</code></td>
+<td>Closed regions (the table below)</td>
+</tr>
+<tr>
+<td><code>variables</code></td>
+<td><code>[]</code></td>
+<td>Variables <code>[[&quot;name&quot;, &quot;expression&quot;], …]</code>. Used to evaluate the <code>voltage_expr</code> of the electrodes</td>
+</tr>
+<tr>
+<td><code>settings</code>, <code>point_exprs</code>, <code>mesh_size_expr</code></td>
+<td>—</td>
+<td>Not used in the calculation (may be omitted)</td>
+</tr>
+</tbody>
+</table>
+<p>One segment (a row of <code>segments</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>—</td>
+<td>Number of the segment (a distinct integer)</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>—</td>
+<td><code>&quot;line&quot;</code> (straight line) or <code>&quot;arc&quot;</code> (circular arc)</td>
+</tr>
+<tr>
+<td><code>point_indices</code></td>
+<td>—</td>
+<td><code>[start, end]</code> (numbers in <code>points</code>)</td>
+</tr>
+<tr>
+<td><code>bc_name</code></td>
+<td><code>&quot;None&quot;</code></td>
+<td>Name of the boundary. For the electric field, the name of the electrode; for the magnetic field, <code>&quot;A0&quot;</code> (the outer boundary with A = 0). <code>&quot;None&quot;</code> means no boundary condition (a line between closed regions, a natural boundary, or the axis r = 0). The name starts with a letter or <code>_</code>, and contains only letters, digits, <code>_</code> and <code>-</code></td>
+</tr>
+<tr>
+<td><code>center</code></td>
+<td>—</td>
+<td>Arc only: center <code>[z, r]</code></td>
+</tr>
+<tr>
+<td><code>radius</code>, <code>theta1</code>, <code>theta2</code></td>
+<td>—</td>
+<td>Arc only (required): radius, and the start and end angles seen from the center [degrees]. The mesh is made from the end points and the center</td>
+</tr>
+<tr>
+<td><code>center_expr</code></td>
+<td>—</td>
+<td>Not used by the calculation (an expression for the center; you can leave it out)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Make each arc less than 180 degrees (split a larger arc into two).</li>
+</ul>
+<p>One closed region (a row of <code>regions</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>—</td>
+<td>Number of the closed region</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>—</td>
+<td>Name for display</td>
+</tr>
+<tr>
+<td><code>outer_loop_id</code></td>
+<td>—</td>
+<td>Outer contour (<code>id</code> in <code>loops</code>)</td>
+</tr>
+<tr>
+<td><code>hole_loop_ids</code></td>
+<td><code>[]</code></td>
+<td>Hole contours (places that are not calculated, such as the inside of an electrode)</td>
+</tr>
+<tr>
+<td><code>material_tag</code></td>
+<td><code>&quot;vacuum&quot;</code></td>
+<td>Name of the material. <strong>Use a different name for each closed region</strong> (letters, digits and <code>_</code>). It becomes the name of the mesh faces and of the result files</td>
+</tr>
+<tr>
+<td><code>eps_r</code></td>
+<td><code>1.0</code></td>
+<td>Relative permittivity (electric field)</td>
+</tr>
+<tr>
+<td><code>mu_r</code></td>
+<td><code>1.0</code></td>
+<td>Relative permeability (magnetic field; used when <code>b_model</code> is <code>&quot;linear&quot;</code>)</td>
+</tr>
+<tr>
+<td><code>current</code></td>
+<td><code>0.0</code></td>
+<td>Total current I [A·turn] of the coil (magnetic field). The current density is I ÷ the area of the closed region</td>
+</tr>
+<tr>
+<td><code>b_model</code></td>
+<td><code>&quot;linear&quot;</code></td>
+<td>Model of the magnetic material. <code>&quot;fk&quot;</code> includes saturation (Fröhlich–Kennelly; <a href="#66-saturation-of-magnetic-materials-fröhlichkennelly-model">Section 6.6</a>)</td>
+</tr>
+<tr>
+<td><code>fk_js</code>, <code>fk_chi0</code></td>
+<td>—</td>
+<td>Required when <code>b_model</code> is <code>&quot;fk&quot;</code>: saturation magnetization Js [T] and initial susceptibility χ0</td>
+</tr>
+<tr>
+<td><code>mesh_size</code></td>
+<td>Overall</td>
+<td>Mesh size of this closed region (in <code>unit</code>; <a href="#7-generating-the-mesh">Chapter 7</a>)</td>
+</tr>
+<tr>
+<td><code>eps_r_expr</code>, <code>mu_r_expr</code>, <code>current_expr</code>, <code>fk_js_expr</code>, <code>fk_chi0_expr</code></td>
+<td>—</td>
+<td>Not used in the calculation (the numeric columns are used instead)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>For the electric field, make the geometry from closed regions of vacuum through which the beam travels. Put the electrodes outside them or in their holes, and name the lines on the electrode surfaces with the electrode names.</li>
+<li>For the magnetic field, make the geometry from closed regions for the coil, the magnetic material and the air, and set the outer boundary lines to <code>&quot;A0&quot;</code>.</li>
+</ul>
+<h3 id="d4-magnetic-field-b_domain">D.4 Magnetic field: b_domain</h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mode</code></td>
+<td><code>&quot;none&quot;</code></td>
+<td><code>&quot;none&quot;</code> (no magnetic field), <code>&quot;fem&quot;</code> (calculated from the coils and the magnetic material), or <code>&quot;import&quot;</code> (read a field map)</td>
+</tr>
+<tr>
+<td><code>geometry</code></td>
+<td><code>null</code></td>
+<td>Geometry for <code>&quot;fem&quot;</code> (<a href="#d3-geometry-geometry">Section D.3</a>). One or more closed regions with a current (<code>current</code> ≠ 0) are required</td>
+</tr>
+<tr>
+<td><code>import_file</code></td>
+<td><code>null</code></td>
+<td>Field map for <code>&quot;import&quot;</code>: <code>.h5</code> (<code>/bmap</code>) or a 4-column text file (z r Bz Br, SI). A relative path is taken from the folder of the <code>.tgunproj</code></td>
+</tr>
+<tr>
+<td><code>grid</code></td>
+<td><code>{&quot;nz&quot;: 201, &quot;nr&quot;: 101}</code></td>
+<td>Number of z and r points when the field of <code>&quot;fem&quot;</code> is mapped onto the calculation grid (over the whole range of the magnetic field geometry)</td>
+</tr>
+<tr>
+<td><code>nonlinear</code></td>
+<td><code>{}</code></td>
+<td>Calculation settings when there are saturable materials: <code>tol</code> (default 1e-8) and <code>max_iter</code> (default 50)</td>
+</tr>
+</tbody>
+</table>
+<p>An on-axis field (2 columns z Bz) or DGUN's <code>mag.dat</code> is converted to <code>.h5</code> with <code>tgun import-b</code>, and then written in <code>import_file</code>
+(<a href="#b6-import-import-dgun-and-import-b">Section B.6</a>).</p>
+<pre><code class="language-json">&quot;b_domain&quot;: {&quot;mode&quot;: &quot;import&quot;, &quot;import_file&quot;: &quot;bmap.h5&quot;}
+</code></pre>
+<h3 id="d5-calculation-settings-emission-tracking-iteration">D.5 Calculation settings: emission, tracking, iteration</h3>
+<p>The three dictionaries are read together as one when the calculation runs, so <strong>a key means the same thing in whichever dictionary it is written</strong>
+(the &quot;Where it goes&quot; column shows where the GUI writes it). Keys that you do not write take their default values.
+An unknown key is ignored and the program prints <code>Warning: ignoring unknown setting key: …</code>, so take care with spelling.
+The table also gives the corresponding GUI fields (<a href="#83-calculation-settings">Section 8.3</a>). &quot;—&quot; means the setting is not on the screen and can be changed only in the file.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Where it goes</th>
+<th>Default</th>
+<th>Description</th>
+<th>GUI field</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>d_factor</code></td>
+<td>emission</td>
+<td><code>1.0</code></td>
+<td>Distance to the virtual cathode d = edge length of the cathode mesh × this</td>
+<td>Virtual cathode distance factor</td>
+</tr>
+<tr>
+<td><code>d_min</code></td>
+<td>emission</td>
+<td><code>null</code></td>
+<td>Lower limit of d [m] (<code>null</code> means no limit)</td>
+<td>Virtual cathode distance min</td>
+</tr>
+<tr>
+<td><code>d_max</code></td>
+<td>emission</td>
+<td><code>null</code></td>
+<td>Upper limit of d [m] (<code>null</code> means no limit)</td>
+<td>Virtual cathode distance max</td>
+</tr>
+<tr>
+<td><code>eps_start</code></td>
+<td>emission</td>
+<td><code>0.05</code></td>
+<td>Position where the particles are placed (this × d from the cathode surface; 0 to 1)</td>
+<td>Initial particle position (fraction of d)</td>
+</tr>
+<tr>
+<td><code>dt_safety</code></td>
+<td>tracking</td>
+<td><code>0.3</code></td>
+<td>Time step = this × mesh edge length ÷ maximum speed</td>
+<td>Time-step safety factor</td>
+</tr>
+<tr>
+<td><code>max_steps</code></td>
+<td>tracking</td>
+<td><code>20000</code></td>
+<td>Upper limit of the number of steps for tracking one particle</td>
+<td>Max steps</td>
+</tr>
+<tr>
+<td><code>save_every</code></td>
+<td>tracking</td>
+<td><code>5</code></td>
+<td>Interval (in steps) for saving the trajectory</td>
+<td>Trajectory save interval</td>
+</tr>
+<tr>
+<td><code>self_field</code></td>
+<td>tracking</td>
+<td><code>true</code></td>
+<td>Include in the tracking the self magnetic field Bθ made by the beam current</td>
+<td>Self magnetic field</td>
+</tr>
+<tr>
+<td><code>self_field_nz</code>, <code>self_field_nr</code></td>
+<td>tracking</td>
+<td><code>100</code>, <code>50</code></td>
+<td>Number of grid divisions used to sum up the self field</td>
+<td>Self-field grid nz / nr</td>
+</tr>
+<tr>
+<td><code>alpha</code></td>
+<td>iteration</td>
+<td><code>0.4</code></td>
+<td>Relaxation factor α for the space charge (0 &lt; α ≤ 1; smaller for a finer mesh)</td>
+<td>Relaxation α</td>
+</tr>
+<tr>
+<td><code>alpha_J</code></td>
+<td>iteration</td>
+<td><code>null</code></td>
+<td>Relaxation factor of the emission current density J (<code>null</code> means the same as α)</td>
+<td>Current relaxation α_J</td>
+</tr>
+<tr>
+<td><code>max_iter</code></td>
+<td>iteration</td>
+<td><code>300</code></td>
+<td>Upper limit of the number of iterations</td>
+<td>Max iterations</td>
+</tr>
+<tr>
+<td><code>tol_I</code>, <code>tol_J</code></td>
+<td>iteration</td>
+<td><code>0.001</code></td>
+<td>Thresholds of the residuals of the current I and the emission current density J</td>
+<td>Tolerance tol_I / tol_J</td>
+</tr>
+<tr>
+<td><code>tol_rho</code></td>
+<td>iteration</td>
+<td><code>0.001</code></td>
+<td>Threshold of the residual of the space charge (<code>0</code> or <code>null</code> means it is not used in the convergence test)</td>
+<td>Tolerance tol_ρ (space charge)</td>
+</tr>
+<tr>
+<td><code>diverge_warmup</code></td>
+<td>iteration</td>
+<td><code>null</code></td>
+<td>Number of starting iterations in which divergence is not checked (<code>null</code> = automatic: the larger of 3 and the rounded-up value of 1/α_J)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>diverge_factor</code></td>
+<td>iteration</td>
+<td><code>2.0</code></td>
+<td>If the change of the current (<code>dI</code> in the <code>[iter]</code> lines) increases 3 times in a row and the latest value exceeds this multiple of the value 2 iterations earlier, it is regarded as divergence and α is halved</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>diverge_skip_converged</code></td>
+<td>iteration</td>
+<td><code>true</code></td>
+<td>Do not detect divergence in iterations where the change of the current is smaller than tol_I</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>alpha_recover_after</code></td>
+<td>iteration</td>
+<td><code>10</code></td>
+<td>If the residual of the space charge decreases this many times in a row, α is doubled back (the upper limit is <code>alpha</code>; <code>null</code> means it is never restored)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>--max-iter</code> and <code>--alpha</code> options of the commands (<a href="#b4-running-calculations-run-solve-e-solve-b-and-mesh">Section B.4</a>) take priority over <code>max_iter</code> and <code>alpha</code> in the file.</p>
+<h3 id="d6-example-writing-the-input-with-python">D.6 Example: writing the input with Python</h3>
+<p>The following script writes the input for a planar diode (cathode-anode spacing <code>gap</code>, radius 5 mm, 10 kV) in Python and runs the calculation for several spacings.
+(It uses only the Python standard library.)</p>
+<pre><code class="language-python">import json
+import subprocess
+
+TGUN = &quot;tgun&quot;                    # in the distributed version, use r&quot;C:\TGUN\TGUN.exe&quot;
+
+
+def diode(gap_mm: float, radius_mm: float, va: float) -&gt; dict:
+    &quot;&quot;&quot;Planar diode: cathode (z = 0) and anode (z = gap); computes the inside of a cylinder of radius radius.&quot;&quot;&quot;
+    pts = [[0.0, 0.0], [gap_mm, 0.0], [gap_mm, radius_mm], [0.0, radius_mm]]
+    bcs = [&quot;None&quot;, &quot;Anode&quot;, &quot;None&quot;, &quot;Cathode&quot;]          # axis r = 0, anode, outer wall (natural boundary), cathode
+    segs = [{&quot;id&quot;: i, &quot;type&quot;: &quot;line&quot;, &quot;point_indices&quot;: [i, (i + 1) % 4], &quot;bc_name&quot;: bcs[i]} for i in range(4)]
+    geometry = {&quot;schema_version&quot;: &quot;tgun-geom-1.0&quot;, &quot;unit&quot;: &quot;mm&quot;, &quot;mesh_size&quot;: 0.5,
+                &quot;points&quot;: pts, &quot;segments&quot;: segs,
+                &quot;loops&quot;: [{&quot;id&quot;: 0, &quot;segment_ids&quot;: [0, 1, 2, 3]}],
+                &quot;regions&quot;: [{&quot;id&quot;: 0, &quot;name&quot;: &quot;Vacuum&quot;, &quot;outer_loop_id&quot;: 0, &quot;material_tag&quot;: &quot;vacuum&quot;}]}
+    return {&quot;schema_version&quot;: &quot;tgun-1.0&quot;,
+            &quot;e_domain&quot;: {&quot;geometry&quot;: geometry,
+                         &quot;electrodes&quot;: [{&quot;name&quot;: &quot;Cathode&quot;, &quot;voltage&quot;: 0.0, &quot;is_cathode&quot;: True},
+                                        {&quot;name&quot;: &quot;Anode&quot;, &quot;voltage&quot;: va, &quot;is_cathode&quot;: False}]},
+            &quot;b_domain&quot;: {&quot;mode&quot;: &quot;none&quot;},
+            &quot;tracking&quot;: {&quot;self_field&quot;: False},
+            &quot;iteration&quot;: {&quot;alpha&quot;: 0.4}}
+
+
+for gap in (8.0, 10.0, 12.0):
+    name = f&quot;diode_{gap:g}mm&quot;
+    with open(f&quot;{name}.tgunproj&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+        json.dump(diode(gap, 5.0, 10e3), f, indent=1)
+    out = subprocess.run([TGUN, &quot;run&quot;, &quot;-p&quot;, f&quot;{name}.tgunproj&quot;, &quot;-o&quot;, f&quot;{name}.h5&quot;],
+                         capture_output=True, text=True)
+    last = out.stdout.strip().splitlines()[-1]          # I_total = 1.866170e+00 A (converged)
+    print(f&quot;gap = {gap:g} mm: {last}&quot;)
+</code></pre>
+<pre><code>gap = 8 mm: I_total = 2.924790e+00 A (converged)
+gap = 10 mm: I_total = 1.866170e+00 A (converged)
+gap = 12 mm: I_total = 1.292666e+00 A (converged)
+</code></pre>
+<p>The current of a space-charge-limited planar diode is inversely proportional to the square of the gap (Child–Langmuir law).
+The product current × gap² is 187.2, 186.6 and 186.1 (A·mm²), which agree to within 0.6%.</p>
+<footer>TGUN 3.0.0b3 User Manual (built on 2026-12-01)</footer>
 </article></main>
 <button id="top" type="button" title="Top">↑</button>
 <div id="zoom"><img alt=""></div>
