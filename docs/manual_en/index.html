@@ -85,7 +85,7 @@ footer { color: var(--muted); font-size: .85em; margin-top: 3em; padding-top: 1e
 <body>
 <button id="menu" type="button">☰ Contents</button>
 <nav id="toc">
-<div class="brand"><b>TGUN</b><span>User Manual / Version 3.0.0b3</span></div>
+<div class="brand"><b>TGUN</b><span>User Manual / Version 3.0.0b4</span></div>
 <ul>
 <li class="h2" data-chapter="1-what-tgun-can-do"><a href="#1-what-tgun-can-do">1. What TGUN can do</a></li>
 <li class="h3" data-chapter="1-what-tgun-can-do"><a href="#axial-symmetry-and-coordinates">Axial symmetry and coordinates</a></li>
@@ -1373,7 +1373,7 @@ Example: in the DGUN example test3 (400 mm drift tube), with tol_ρ = 0 the iter
 <tbody>
 <tr>
 <td>Trajectories</td>
-<td>Electron trajectories. The &quot;Color&quot; can be blue, red, green, purple, black, white, or per particle (black or red is easier to see on the ρ plot)</td>
+<td>Electron trajectories. The &quot;Color&quot; can be blue, red, green, purple, black, white, per particle, or energy (black or red is easier to see on the ρ plot). &quot;Energy&quot; colors each point of the trajectories by its kinetic energy and adds a &quot;Kinetic energy [keV]&quot; color bar (next to the color bar of the field; choosing &quot;None (geometry and overlays only)&quot; as the field makes it easier to see)</td>
 </tr>
 <tr>
 <td>Electrodes and coils</td>
@@ -3254,7 +3254,7 @@ gap = 12 mm: I_total = 1.292666e+00 A (converged)
 </code></pre>
 <p>The current of a space-charge-limited planar diode is inversely proportional to the square of the gap (Child–Langmuir law).
 The product current × gap² is 187.2, 186.6 and 186.1 (A·mm²), which agree to within 0.6%.</p>
-<footer>TGUN 3.0.0b3 User Manual (built on 2026-12-01)</footer>
+<footer>TGUN 3.0.0b4 User Manual (built on 2026-12-02)</footer>
 </article></main>
 <button id="top" type="button" title="Top">↑</button>
 <div id="zoom"><img alt=""></div>
