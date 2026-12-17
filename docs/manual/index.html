@@ -85,7 +85,7 @@ footer { color: var(--muted); font-size: .85em; margin-top: 3em; padding-top: 1e
 <body>
 <button id="menu" type="button">☰ 目次</button>
 <nav id="toc">
-<div class="brand"><b>TGUN</b><span>ユーザーマニュアル ／ Version 3.0.0b4</span></div>
+<div class="brand"><b>TGUN</b><span>ユーザーマニュアル ／ Version 3.0.0b5</span></div>
 <ul>
 <li class="h2" data-chapter="1-tgun-でできること"><a href="#1-tgun-でできること">1. TGUN でできること</a></li>
 <li class="h3" data-chapter="1-tgun-でできること"><a href="#軸対称と座標">軸対称と座標</a></li>
@@ -148,6 +148,7 @@ footer { color: var(--muted); font-size: .85em; margin-top: 3em; padding-top: 1e
 <li class="h3" data-chapter="12-困ったときは"><a href="#値の欄で単位の誤りが出る">値の欄で「単位」の誤りが出る</a></li>
 <li class="h3" data-chapter="12-困ったときは"><a href="#計算が収束しない未収束になる">計算が収束しない（「未収束」になる）</a></li>
 <li class="h3" data-chapter="12-困ったときは"><a href="#ビーム電流の精度を上げたい">ビーム電流の精度を上げたい</a></li>
+<li class="h3" data-chapter="12-困ったときは"><a href="#粒子が軸から離れビームの中心が空ドーナツ型になる">粒子が軸から離れ、ビームの中心が空（ドーナツ型）になる</a></li>
 <li class="h3" data-chapter="12-困ったときは"><a href="#非線形の磁場計算が-n-回で収束しませんでしたと出る">「非線形の磁場計算が N 回で収束しませんでした」と出る</a></li>
 <li class="h3" data-chapter="12-困ったときは"><a href="#磁性体を使った磁場の精度が気になる">磁性体を使った磁場の精度が気になる</a></li>
 <li class="h3" data-chapter="12-困ったときは"><a href="#計算を途中で止めたい">計算を途中で止めたい</a></li>
@@ -938,7 +939,7 @@ r &lt; 0 にはみ出させないでください（検査で誤りになりま�
 </table>
 <p><strong>コイル OFF</strong>: コイルの電流を 0 にすると、そのコイルは磁場を作りません。<strong>すべてのコイルが 0 のときは磁場が 0</strong>
 （磁性体も磁化しない）なので、全計算は磁場なしで行います。右のパネルと実行の前の確認に、その旨が出ます。このとき「磁場のみ」の計算と磁場のメッシュは作りません（作る磁場がないため）。</p>
-<figure><img loading="lazy" width="400" height="668" src="manual_images/physics_b_panel.png" alt="磁場の右のパネル（与え方・領域・境界条件・検査）" /><figcaption>磁場の右のパネル（与え方・領域・境界条件・検査）</figcaption></figure>
+<figure><img loading="lazy" width="400" height="698" src="manual_images/physics_b_panel.png" alt="磁場の右のパネル（与え方・領域・境界条件・検査）" /><figcaption>磁場の右のパネル（与え方・領域・境界条件・検査）</figcaption></figure>
 <p><strong>境界条件</strong>（曲線を選んで、リボンのボタンで）</p>
 <table>
 <thead>
@@ -1026,7 +1027,7 @@ sat_max は最大の飽和度）と、最後に「非線形の磁場計算: N �
 <h2 id="7-メッシュを作る">7. メッシュを作る</h2>
 <figure><img loading="lazy" width="1440" height="122" src="manual_images/ribbon_mesh.png" alt="メッシュのタブ" /><figcaption>メッシュのタブ</figcaption></figure>
 <p>計算は、計算領域を細かい三角形（メッシュ）に分けて行います。メッシュのタブでは、計算の前にメッシュを作って、細かさと規模（要素の数）を確かめられます。設定は場（電場 / 磁場）ごとです。</p>
-<figure><img loading="lazy" width="400" height="241" src="manual_images/mesh_panel.png" alt="メッシュの右のパネル" /><figcaption>メッシュの右のパネル</figcaption></figure>
+<figure><img loading="lazy" width="400" height="297" src="manual_images/mesh_panel.png" alt="メッシュの右のパネル" /><figcaption>メッシュの右のパネル</figcaption></figure>
 <table>
 <thead>
 <tr>
@@ -1047,12 +1048,21 @@ sat_max は最大の飽和度）と、最後に「非線形の磁場計算: N �
 <td>細分化の距離（電場）</td>
 <td>カソードからこの距離までを細かくします（<code>0 mm</code> = 自動で、カソード近傍の大きさの 10 倍）</td>
 </tr>
+<tr>
+<td>軸近傍の大きさ（電場）</td>
+<td>軸（r = 0）の近くだけ、この大きさまで細かくします（<code>0 mm</code> = 使わない）。ビームを細く絞る計算で使います（下の「軸の近くを細かくする」）</td>
+</tr>
+<tr>
+<td>軸からの距離（電場）</td>
+<td>軸からこの距離で、全体の大きさに戻します（<code>0 mm</code> = 自動で、軸から 1 mm 離れるごとにおよそ 0.1 mm ずつ粗くします）</td>
+</tr>
 </tbody>
 </table>
 <p><strong>領域ごとの大きさ</strong>: 物理のタブで、閉領域ごとにメッシュの大きさを決められます（<a href="#65-領域の表と検査">6.5 節</a>）。決めていない領域は上の「大きさ」です。2 つの領域が接する境界は、細かいほうの大きさになります。カソード近傍の細分化と一緒に使えます（カソードの近くは、どちらか細かいほう）。実行の前の確認に「領域ごとのメッシュの大きさ」として出ます。</p>
+<p><strong>軸の近くを細かくする</strong>: ビームを細く絞る計算で軸の近くのメッシュが粗いと、軸の近くの電場の誤差が粒子を軸から押し出し、出口のビームの中心が空（ドーナツ型）になることがあります。「軸近傍の大きさ」に、ビームの一番細い所の半径の 1/10 くらいを入れ、「軸からの距離」は <code>0 mm</code>（自動）のままにします。その半分の大きさでも計算し、出口の分布が変わらないことを確かめてください。例えば、全体 2 mm のメッシュで中心が空になった 200 kV・124 A の電子銃では、軸近傍を 0.25 mm にすると（節点 約 12,000）、全体を 0.25 mm にした計算（節点 約 84,000）とほぼ同じ分布になりました。カソード近傍・領域ごとの大きさと一緒に使えます（重なる所は細かいほう）。</p>
 <p>欄に書いた値は、Enter を押すか、別の欄に移ると反映されます。書いたままリボンの「生成」などのボタンを押しても、その値が反映されてから始まります。</p>
 <p>カソード近傍を細かくしたときの欄（DGUN の取り込みの例）:</p>
-<figure><img loading="lazy" width="400" height="241" src="manual_images/mesh_panel_refine.png" alt="カソード近傍の細分化" /><figcaption>カソード近傍の細分化</figcaption></figure>
+<figure><img loading="lazy" width="400" height="297" src="manual_images/mesh_panel_refine.png" alt="カソード近傍の細分化" /><figcaption>カソード近傍の細分化</figcaption></figure>
 <table>
 <thead>
 <tr>
@@ -1535,6 +1545,8 @@ gun_tutorial.tgun.data\            データフォルダ
 α も小さくします。ログの「満たしていない判定」に、最後に残った量（dI・dJ・空間電荷の残差）が出ます。</p>
 <h3 id="ビーム電流の精度を上げたい">ビーム電流の精度を上げたい</h3>
 <p>メッシュのタブの「カソード近傍の大きさ」が効果的です（全体を細かくするより、ずっと少ない要素数で精度が上がります）。細かくしたら α を目安に合わせます。</p>
+<h3 id="粒子が軸から離れビームの中心が空ドーナツ型になる">粒子が軸から離れ、ビームの中心が空（ドーナツ型）になる</h3>
+<p>軸の近くのメッシュの粗さによる誤差です（粒子が軸を越えたためではありません）。メッシュのタブの「軸近傍の大きさ」に、ビームの一番細い所の半径の 1/10 くらいを入れて計算し直します（<a href="#7-メッシュを作る">7 章</a>の「軸の近くを細かくする」）。さらに細かくしても出口の分布が変わらなければ、それがこのモデルの答えです（中心の電流密度が周りより低いこともあります）。</p>
 <h3 id="非線形の磁場計算が-n-回で収束しませんでしたと出る">「非線形の磁場計算が N 回で収束しませんでした」と出る</h3>
 <p>磁性体（飽和）のある磁場の計算が、反復の上限までに収束しなかったという警告です。計算は最後の解で続きますが、磁場に誤差があります。Js・χ0 が極端な値でないか、磁場のメッシュが粗すぎないかを確かめてください。</p>
 <h3 id="磁性体を使った磁場の精度が気になる">磁性体を使った磁場の精度が気になる</h3>
@@ -2705,6 +2717,16 @@ tgun selftest     # 小さな計算（平板ダイオードのメッシュと全
 <td><code>null</code></td>
 <td>細かくする距離（形状の <code>unit</code>）。<code>null</code> なら <code>cathode_mesh_size</code> の 10 倍</td>
 </tr>
+<tr>
+<td><code>axis_mesh_size</code></td>
+<td>（なし）</td>
+<td>軸（r = 0）の近くのメッシュの大きさ（形状の <code>unit</code>）。キーが無いか <code>null</code> なら細かくしません</td>
+</tr>
+<tr>
+<td><code>axis_refine_dist</code></td>
+<td>（なし）</td>
+<td>軸からこの距離で全体の大きさに戻します（形状の <code>unit</code>）。キーが無いか <code>null</code> なら自動で、<code>3 × axis_mesh_size + 10 × (mesh_size − axis_mesh_size)</code></td>
+</tr>
 </tbody>
 </table>
 <p>電極の表の 1 行（例 <code>{&quot;name&quot;: &quot;Cathode&quot;, &quot;voltage&quot;: -200000.0, &quot;is_cathode&quot;: true}</code>）:</p>
@@ -3163,7 +3185,7 @@ gap = 12 mm: I_total = 1.292666e+00 A (converged)
 </code></pre>
 <p>空間電荷制限の平板のダイオードの電流は、間隔の 2 乗に反比例します（Child–Langmuir 則）。電流 × 間隔² は 187.2・186.6・186.1
 （A·mm²）で、0.6% 以内でそろっています。</p>
-<footer>TGUN 3.0.0b4 のユーザーマニュアル（2026-12-02 に作成）</footer>
+<footer>TGUN 3.0.0b5 のユーザーマニュアル（2026-12-17 に作成）</footer>
 </article></main>
 <button id="top" type="button" title="先頭へ">↑</button>
 <div id="zoom"><img alt=""></div>

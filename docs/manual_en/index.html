@@ -85,7 +85,7 @@ footer { color: var(--muted); font-size: .85em; margin-top: 3em; padding-top: 1e
 <body>
 <button id="menu" type="button">☰ Contents</button>
 <nav id="toc">
-<div class="brand"><b>TGUN</b><span>User Manual / Version 3.0.0b4</span></div>
+<div class="brand"><b>TGUN</b><span>User Manual / Version 3.0.0b5</span></div>
 <ul>
 <li class="h2" data-chapter="1-what-tgun-can-do"><a href="#1-what-tgun-can-do">1. What TGUN can do</a></li>
 <li class="h3" data-chapter="1-what-tgun-can-do"><a href="#axial-symmetry-and-coordinates">Axial symmetry and coordinates</a></li>
@@ -148,6 +148,7 @@ footer { color: var(--muted); font-size: .85em; margin-top: 3em; padding-top: 1e
 <li class="h3" data-chapter="12-troubleshooting"><a href="#a-unit-error-appears-in-a-value-field">A unit error appears in a value field</a></li>
 <li class="h3" data-chapter="12-troubleshooting"><a href="#the-calculation-does-not-converge-not-converged">The calculation does not converge (&quot;not converged&quot;)</a></li>
 <li class="h3" data-chapter="12-troubleshooting"><a href="#improving-the-accuracy-of-the-beam-current">Improving the accuracy of the beam current</a></li>
+<li class="h3" data-chapter="12-troubleshooting"><a href="#particles-move-away-from-the-axis-and-the-center-of-the-beam-becomes-empty-doughnut-shape">Particles move away from the axis and the center of the beam becomes empty (doughnut shape)</a></li>
 <li class="h3" data-chapter="12-troubleshooting"><a href="#the-nonlinear-magnetic-calculation-did-not-converge-in-n-iterations-appears">&quot;The nonlinear magnetic calculation did not converge in N iterations&quot; appears</a></li>
 <li class="h3" data-chapter="12-troubleshooting"><a href="#accuracy-of-the-magnetic-field-with-magnetic-materials">Accuracy of the magnetic field with magnetic materials</a></li>
 <li class="h3" data-chapter="12-troubleshooting"><a href="#stopping-a-calculation-in-the-middle">Stopping a calculation in the middle</a></li>
@@ -1017,7 +1018,7 @@ To add the curve to an existing electrode, select that electrode's row in the ta
 </table>
 <p><strong>Coil OFF</strong>: If the current of a coil is set to 0, that coil creates no magnetic field. <strong>When all coil currents are 0, the magnetic field is 0</strong> (magnetic materials are not magnetized either), so the full calculation is run without a magnetic field. The panel on the right and the check before running show this.
 In this case, &quot;Magnetic Only&quot; calculations and the magnetic field mesh are not made, since there is no magnetic field to compute.</p>
-<figure><img loading="lazy" width="437" height="668" src="manual_images_en/physics_b_panel.png" alt="Right panel for the magnetic field (field source, regions, boundary conditions and check)" /><figcaption>Right panel for the magnetic field (field source, regions, boundary conditions and check)</figcaption></figure>
+<figure><img loading="lazy" width="437" height="698" src="manual_images_en/physics_b_panel.png" alt="Right panel for the magnetic field (field source, regions, boundary conditions and check)" /><figcaption>Right panel for the magnetic field (field source, regions, boundary conditions and check)</figcaption></figure>
 <p><strong>Boundary conditions</strong> (select curves, then use the ribbon buttons)</p>
 <table>
 <thead>
@@ -1106,7 +1107,7 @@ The summary shows &quot;Magnetic material saturation: converged in N nonlinear i
 <h2 id="7-generating-the-mesh">7. Generating the mesh</h2>
 <figure><img loading="lazy" width="1440" height="122" src="manual_images_en/ribbon_mesh.png" alt="Mesh tab" /><figcaption>Mesh tab</figcaption></figure>
 <p>The calculation divides the computational domain into fine triangles (the mesh). On the Mesh tab, you can generate the mesh before the calculation and check its fineness and size (number of elements). Settings are made for each domain (electric / magnetic).</p>
-<figure><img loading="lazy" width="437" height="257" src="manual_images_en/mesh_panel.png" alt="Right panel for the mesh" /><figcaption>Right panel for the mesh</figcaption></figure>
+<figure><img loading="lazy" width="437" height="313" src="manual_images_en/mesh_panel.png" alt="Right panel for the mesh" /><figcaption>Right panel for the mesh</figcaption></figure>
 <table>
 <thead>
 <tr>
@@ -1127,12 +1128,22 @@ The summary shows &quot;Magnetic material saturation: converged in N nonlinear i
 <td>Refinement distance (electric field)</td>
 <td>Makes the mesh fine up to this distance from the cathode (<code>0 mm</code> = automatic, 10 times the size near the cathode)</td>
 </tr>
+<tr>
+<td>Size near the axis (electric field)</td>
+<td>Makes the mesh fine only near the axis (r = 0), down to this size (<code>0 mm</code> = not used). Use it when the beam is focused to a small radius (see &quot;Refining near the axis&quot; below)</td>
+</tr>
+<tr>
+<td>Distance from the axis (electric field)</td>
+<td>The mesh returns to the overall size at this distance from the axis (<code>0 mm</code> = automatic, the size grows by about 0.1 mm for every 1 mm away from the axis)</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Size per region</strong>: on the Physics tab you can set a mesh size for each closed region (<a href="#65-region-table-and-checks">section 6.5</a>). Regions without their own size use the &quot;Size&quot; above. A boundary between two regions gets the finer of the two sizes. It can be used together with the refinement near the cathode (near the cathode, the finer of the two applies). The sizes are listed in the check before running as &quot;Mesh size per region&quot;.</p>
+<p><strong>Refining near the axis</strong>: when a beam is focused to a small radius and the mesh near the axis is coarse, the error of the electric field near the axis pushes particles away from the axis, and the center of the beam at the exit can become empty (a hollow, doughnut-shaped beam). Set &quot;Size near the axis&quot; to about 1/10 of the beam radius at its narrowest point, and leave &quot;Distance from the axis&quot; at <code>0 mm</code> (automatic). Calculate again with half that size, and check that the distribution at the exit does not change.
+For example, in a 200 kV, 124 A electron gun whose beam center became empty with an overall mesh size of 2 mm, a size of 0.25 mm near the axis (about 12,000 nodes) gave almost the same distribution as a calculation with 0.25 mm everywhere (about 84,000 nodes). It can be used together with the refinement near the cathode and the size per region (the finer size applies where they overlap).</p>
 <p>A value entered in a field takes effect when you press Enter or move to another field. Even if you enter a value and press a ribbon button such as &quot;Generate&quot; without pressing Enter, generation starts after that value has taken effect.</p>
 <p>Fields for the mesh with the cathode-area refinement (example of a DGUN import):</p>
-<figure><img loading="lazy" width="437" height="241" src="manual_images_en/mesh_panel_refine.png" alt="Refinement near the cathode" /><figcaption>Refinement near the cathode</figcaption></figure>
+<figure><img loading="lazy" width="437" height="297" src="manual_images_en/mesh_panel_refine.png" alt="Refinement near the cathode" /><figcaption>Refinement near the cathode</figcaption></figure>
 <table>
 <thead>
 <tr>
@@ -1618,6 +1629,9 @@ Drag one point onto another point to overlap them, or select two points and add 
 <p>Try making the relaxation factor α smaller (&quot;Use guide&quot;), or increasing the maximum number of iterations (default 300). If the calculation starts to diverge, α is reduced automatically (the log shows &quot;divergence tendency detected&quot;, and a dashed vertical line appears in the convergence graph). When the mesh is made finer, make α smaller too. The &quot;Unmet criteria&quot; line in the log shows the last remaining quantities (dI, dJ and the space-charge residual).</p>
 <h3 id="improving-the-accuracy-of-the-beam-current">Improving the accuracy of the beam current</h3>
 <p>The &quot;Size near the cathode&quot; setting in the Mesh tab is effective. Accuracy improves with far fewer elements than refining the whole mesh. After refining, set α to the guide value.</p>
+<h3 id="particles-move-away-from-the-axis-and-the-center-of-the-beam-becomes-empty-doughnut-shape">Particles move away from the axis and the center of the beam becomes empty (doughnut shape)</h3>
+<p>This is an error caused by a coarse mesh near the axis (it does not mean that particles crossed the axis). In the Mesh tab, set &quot;Size near the axis&quot; to about 1/10 of the beam radius at its narrowest point, and calculate again (see &quot;Refining near the axis&quot; in <a href="#7-generating-the-mesh">Chapter 7</a>).
+If the distribution at the exit no longer changes when the mesh is refined further, it is the answer for this model (the current density at the center can still be lower than around it).</p>
 <h3 id="the-nonlinear-magnetic-calculation-did-not-converge-in-n-iterations-appears">&quot;The nonlinear magnetic calculation did not converge in N iterations&quot; appears</h3>
 <p>This is a warning that the magnetic field calculation with a saturable magnetic material did not converge within the iteration limit. The calculation continues with the last solution, but the magnetic field contains errors. Check that Js and χ0 are not extreme values, and that the magnetic mesh is not too coarse.</p>
 <h3 id="accuracy-of-the-magnetic-field-with-magnetic-materials">Accuracy of the magnetic field with magnetic materials</h3>
@@ -2789,6 +2803,16 @@ This appendix lists all the keys you can write.
 <td><code>null</code></td>
 <td>Distance over which the mesh is refined (in the geometry's <code>unit</code>). <code>null</code> means 10 times <code>cathode_mesh_size</code></td>
 </tr>
+<tr>
+<td><code>axis_mesh_size</code></td>
+<td>(none)</td>
+<td>Mesh size near the axis, r = 0 (in the geometry's <code>unit</code>). If the key is missing or <code>null</code>, the mesh is not refined</td>
+</tr>
+<tr>
+<td><code>axis_refine_dist</code></td>
+<td>(none)</td>
+<td>The mesh returns to the overall size at this distance from the axis (in the geometry's <code>unit</code>). If the key is missing or <code>null</code>, it is automatic: <code>3 × axis_mesh_size + 10 × (mesh_size − axis_mesh_size)</code></td>
+</tr>
 </tbody>
 </table>
 <p>One row of the electrode table (for example <code>{&quot;name&quot;: &quot;Cathode&quot;, &quot;voltage&quot;: -200000.0, &quot;is_cathode&quot;: true}</code>):</p>
@@ -3254,7 +3278,7 @@ gap = 12 mm: I_total = 1.292666e+00 A (converged)
 </code></pre>
 <p>The current of a space-charge-limited planar diode is inversely proportional to the square of the gap (Child–Langmuir law).
 The product current × gap² is 187.2, 186.6 and 186.1 (A·mm²), which agree to within 0.6%.</p>
-<footer>TGUN 3.0.0b4 User Manual (built on 2026-12-02)</footer>
+<footer>TGUN 3.0.0b5 User Manual (built on 2026-12-17)</footer>
 </article></main>
 <button id="top" type="button" title="Top">↑</button>
 <div id="zoom"><img alt=""></div>
