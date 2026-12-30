@@ -85,7 +85,7 @@ footer { color: var(--muted); font-size: .85em; margin-top: 3em; padding-top: 1e
 <body>
 <button id="menu" type="button">☰ Contents</button>
 <nav id="toc">
-<div class="brand"><b>TGUN</b><span>User Manual / Version 3.0.0b5</span></div>
+<div class="brand"><b>TGUN</b><span>User Manual / Version 3.0.0b7</span></div>
 <ul>
 <li class="h2" data-chapter="1-what-tgun-can-do"><a href="#1-what-tgun-can-do">1. What TGUN can do</a></li>
 <li class="h3" data-chapter="1-what-tgun-can-do"><a href="#axial-symmetry-and-coordinates">Axial symmetry and coordinates</a></li>
@@ -148,7 +148,7 @@ footer { color: var(--muted); font-size: .85em; margin-top: 3em; padding-top: 1e
 <li class="h3" data-chapter="12-troubleshooting"><a href="#a-unit-error-appears-in-a-value-field">A unit error appears in a value field</a></li>
 <li class="h3" data-chapter="12-troubleshooting"><a href="#the-calculation-does-not-converge-not-converged">The calculation does not converge (&quot;not converged&quot;)</a></li>
 <li class="h3" data-chapter="12-troubleshooting"><a href="#improving-the-accuracy-of-the-beam-current">Improving the accuracy of the beam current</a></li>
-<li class="h3" data-chapter="12-troubleshooting"><a href="#particles-move-away-from-the-axis-and-the-center-of-the-beam-becomes-empty-doughnut-shape">Particles move away from the axis and the center of the beam becomes empty (doughnut shape)</a></li>
+<li class="h3" data-chapter="12-troubleshooting"><a href="#the-beam-at-the-exit-gathers-too-much-at-the-axis-or-its-center-becomes-empty-doughnut-shape">The beam at the exit gathers too much at the axis, or its center becomes empty (doughnut shape)</a></li>
 <li class="h3" data-chapter="12-troubleshooting"><a href="#the-nonlinear-magnetic-calculation-did-not-converge-in-n-iterations-appears">&quot;The nonlinear magnetic calculation did not converge in N iterations&quot; appears</a></li>
 <li class="h3" data-chapter="12-troubleshooting"><a href="#accuracy-of-the-magnetic-field-with-magnetic-materials">Accuracy of the magnetic field with magnetic materials</a></li>
 <li class="h3" data-chapter="12-troubleshooting"><a href="#stopping-a-calculation-in-the-middle">Stopping a calculation in the middle</a></li>
@@ -196,8 +196,8 @@ calculation, read the results, and import from DGUN and other programs.</p>
 <h2 id="1-what-tgun-can-do">1. What TGUN can do</h2>
 <p>TGUN is a simulation program for designing <strong>axisymmetric (z-r, two-dimensional) thermionic electron guns</strong>. It solves the
 fields with the finite element method (FEM) and tracks the electrons leaving the cathode. It performs the same kinds of
-calculation as EGUN / DGUN, while you draw the geometry (verified against DGUN: with a mesh refined near the cathode, the
-difference in beam current is within 1%).</p>
+calculation as EGUN / DGUN, while you draw the geometry (verified against DGUN: the difference in beam current is
+within 0.5%).</p>
 <p>The calculation consists of the following.</p>
 <ol>
 <li><strong>Electrostatic field</strong>: Solves the Poisson equation from the electrode voltages and the space charge ρ, and obtains the potential V and the electric field E.</li>
@@ -410,7 +410,7 @@ the current work (sketch, physics, ...) when you open them.</p>
 <h2 id="4-tutorial-calculating-the-example">4. Tutorial: calculating the example</h2>
 <p>This section walks you through opening the example <strong>gun_with_solenoid</strong> (a Pierce-type electron gun with a solenoid
 that has an iron yoke), generating the mesh, running the calculation, and viewing the results.
-One calculation takes about 15 seconds.</p>
+One calculation takes about 30 seconds.</p>
 <p>The structure of the example (r-z cross section, dimensions in mm):</p>
 <pre><code>Electric field  Cathode (-200 kV)           sphere. Radius 30, radius of curvature 60
                 Wehnelt (-200 kV)           focusing electrode that opens at 45 degrees from the edge of the cathode
@@ -418,7 +418,7 @@ One calculation takes about 15 seconds.</p>
 Magnetic field  Coil (5000 A)               z = 100 to 280, r = 140 to 190
                 Yoke (saturable material)   iron of thickness 10 that surrounds the coil, z = 80 to 300
 </code></pre>
-<p>A beam of about 77 A leaves the cathode and passes through a beam pipe with a radius of 15 mm.
+<p>A beam of about 75 A leaves the cathode and passes through a beam pipe with a radius of 15 mm.
 <strong>Without the solenoid, half of the beam hits the wall of the pipe. With the solenoid, all of it passes through</strong>
 (compared in Section 4.8).</p>
 <p>The geometry of this example is defined by <strong>dimensions and parameters</strong>. The cathode radius, the position of the anode,
@@ -532,8 +532,8 @@ and the current I_total at that moment are shown. Click &quot;Log&quot; on the r
 To stop the calculation, click &quot;Stop&quot; (it stops at the next iteration boundary) or &quot;Force Stop&quot;.</p>
 <figure><img loading="lazy" width="1440" height="900" src="manual_images_en/tut_running.png" alt="Calculation in progress (with the log shown)" /><figcaption>Calculation in progress (with the log shown)</figcaption></figure>
 <p>When the calculation finishes, the status becomes &quot;Done (converged)&quot;. Below the graph, I_total, the perveance, the energy and
-the radius at the exit, and the calculation time are shown. In this example, the calculation converges in about 30 iterations,
-and the current is about 76.9 A (perveance 0.86 µP).</p>
+the radius at the exit, and the calculation time are shown. In this example, the calculation converges in about 50 iterations,
+and the current is about 74.8 A (perveance 0.84 µP).</p>
 <figure><img loading="lazy" width="1440" height="900" src="manual_images_en/tut_run_done.png" alt="Calculation finished" /><figcaption>Calculation finished</figcaption></figure>
 <p>How to read the convergence graph:</p>
 <ul>
@@ -590,7 +590,7 @@ The drawing, constraint and dimension tools are the same as the sketcher in the 
 <li>On the <strong>Create</strong> panel, select a tool (buttons with ▼ open a list of related tools).
 The status bar shows the next step.</li>
 <li>Click on the screen to set the points in order. If you click near an existing point or line, the cursor snaps to an endpoint, a midpoint, or a point on a line.</li>
-<li>When a shape is finished, you can draw the next shape right away. Press <strong>Esc</strong> to finish the tool.</li>
+<li>When a shape is finished, you can draw the next shape right away. Press <strong>Esc</strong> to finish the tool. Press the <strong>Space</strong> key to start the last tool again.</li>
 </ol>
 <table>
 <thead>
@@ -766,6 +766,7 @@ If you try to add a constraint that conflicts with an existing one, a conflict d
 </table>
 <ul>
 <li>To change the value of a dimension, <strong>double-click the dimension number</strong> on the screen.</li>
+<li>If the other dimensions and constraints do not allow a value, the shape does not change. The reason and about how far the value can go are shown at the bottom of the window.</li>
 <li>If you enter a parameter name or an expression as the value, <code>fx:</code> is added to the dimension text and the dimension follows the parameter.</li>
 <li>If you check &quot;Driven (reference)&quot; in the input window, the dimension only measures the current value without defining the shape (it is shown in parentheses).</li>
 </ul>
@@ -1122,7 +1123,7 @@ The summary shows &quot;Magnetic material saturation: converged in N nonlinear i
 </tr>
 <tr>
 <td>Size near the cathode (electric field)</td>
-<td>Makes the mesh fine only near the cathode curves, down to this size (<code>0 mm</code> = not used). This greatly improves the accuracy of the emission current (for a planar diode, the error goes from +2.4% to +1.4%)</td>
+<td>Makes the mesh fine only near the cathode curves, down to this size (<code>0 mm</code> = not used). This resolves the current density distribution on the cathode and also improves the accuracy of the emission current (as a guide, use 1/30 to 1/50 of the cathode radius; see &quot;Accuracy of the emission current&quot; below)</td>
 </tr>
 <tr>
 <td>Refinement distance (electric field)</td>
@@ -1139,8 +1140,10 @@ The summary shows &quot;Magnetic material saturation: converged in N nonlinear i
 </tbody>
 </table>
 <p><strong>Size per region</strong>: on the Physics tab you can set a mesh size for each closed region (<a href="#65-region-table-and-checks">section 6.5</a>). Regions without their own size use the &quot;Size&quot; above. A boundary between two regions gets the finer of the two sizes. It can be used together with the refinement near the cathode (near the cathode, the finer of the two applies). The sizes are listed in the check before running as &quot;Mesh size per region&quot;.</p>
-<p><strong>Refining near the axis</strong>: when a beam is focused to a small radius and the mesh near the axis is coarse, the error of the electric field near the axis pushes particles away from the axis, and the center of the beam at the exit can become empty (a hollow, doughnut-shaped beam). Set &quot;Size near the axis&quot; to about 1/10 of the beam radius at its narrowest point, and leave &quot;Distance from the axis&quot; at <code>0 mm</code> (automatic). Calculate again with half that size, and check that the distribution at the exit does not change.
-For example, in a 200 kV, 124 A electron gun whose beam center became empty with an overall mesh size of 2 mm, a size of 0.25 mm near the axis (about 12,000 nodes) gave almost the same distribution as a calculation with 0.25 mm everywhere (about 84,000 nodes). It can be used together with the refinement near the cathode and the size per region (the finer size applies where they overlap).</p>
+<p><strong>Refining near the axis</strong>: when a beam is focused to a small radius and the mesh near the axis is coarse, the error of the electric field near the axis can gather too much of the beam current at the axis at the exit (with the method up to 3.0.0b6, the center becomes empty instead: a hollow, doughnut-shaped beam). Set &quot;Size near the axis&quot; to about 1/10 of the beam radius at its narrowest point, and leave &quot;Distance from the axis&quot; at <code>0 mm</code> (automatic). Calculate again with half that size, and check that the distribution at the exit does not change.
+For example, in a 200 kV, 122 A electron gun that focuses the beam strongly, the radius that contains 25% of the current was 2.4 mm with an overall mesh size of 2 mm. It was 8.9 mm with 0.25 mm near the axis, and 7.9 mm and 8.8 mm with an overall size of 1 mm and 0.5 mm without refining near the axis. It can be used together with the refinement near the cathode and the size per region (the finer size applies where they overlap).</p>
+<p><strong>Accuracy of the emission current</strong>: the error of the current is determined by the mesh size near the cathode. For a planar diode with a gap of 10 mm and a mesh of 0.5 mm, the difference from the theoretical value (the Child-Langmuir law, including relativity) is about 0.1%. In the example gun_with_solenoid (cathode radius 30 mm, 1 mm near the cathode), it is about 0.5%. You can estimate the error in your own model by halving the size near the cathode, calculating again, and seeing how much the current changes.
+A finer mesh is needed for models where the current concentrates at the edge of the emitting surface, for example when the edge continues into a flat electrode without a step (the finer the mesh, the more the current increases, by the contribution of the edge).</p>
 <p>A value entered in a field takes effect when you press Enter or move to another field. Even if you enter a value and press a ribbon button such as &quot;Generate&quot; without pressing Enter, generation starts after that value has taken effect.</p>
 <p>Fields for the mesh with the cathode-area refinement (example of a DGUN import):</p>
 <figure><img loading="lazy" width="437" height="297" src="manual_images_en/mesh_panel_refine.png" alt="Refinement near the cathode" /><figcaption>Refinement near the cathode</figcaption></figure>
@@ -1238,7 +1241,7 @@ The calculation runs in a separate process, so the window does not freeze during
 </ul>
 <h3 id="83-calculation-settings">8.3 Calculation settings</h3>
 <p>You can change the calculation settings at the bottom of the panel on the right. A blank field uses the default value (shown in light text as &quot;default …&quot;). Type a value and press Enter to apply it; leave the field empty to return to the default. The settings are saved in the model.</p>
-<figure><img loading="lazy" width="437" height="1148" src="manual_images_en/run_panel.png" alt="The panel on the right of Calculation (state, convergence graph, settings)" /><figcaption>The panel on the right of Calculation (state, convergence graph, settings)</figcaption></figure>
+<figure><img loading="lazy" width="437" height="1173" src="manual_images_en/run_panel.png" alt="The panel on the right of Calculation (state, convergence graph, settings)" /><figcaption>The panel on the right of Calculation (state, convergence graph, settings)</figcaption></figure>
 <p><strong>Convergence settings (space-charge iteration)</strong></p>
 <table>
 <thead>
@@ -1275,7 +1278,7 @@ The calculation runs in a separate process, so the window does not freeze during
 </tbody>
 </table>
 <p>The cathode currents (I and J) settle quickly, but the beam in the drift tube keeps changing for a while after that. tol_ρ is the check for this. With 0, the iteration stops on I and J alone and is shorter, but the beam shape in the drift tube (such as the wavelength of the ripples) may not be converged. In this case the summary shows &quot;Space-charge residual … (large)&quot;.
-Example: in the DGUN example test3 (400 mm drift tube), with tol_ρ = 0 the iteration stops after 16 to 29 iterations and the ripple wavelength is off by 3 to 17%. With tol_ρ = 0.001 it converges after 39 iterations, and the wavelength agrees with the theoretical value within 0.3%.</p>
+Example: in the DGUN example test3 (400 mm drift tube), with tol_ρ = 0 the iteration stops after 19 iterations (α = 0.4) or 53 iterations (α = 0.2), and the ripple wavelength is off by 2 to 8%. With tol_ρ = 0.001 it converges after 51 iterations, and the wavelength does not change with further iterations (the difference from the theoretical value is within 1%).</p>
 <p>Guide values for α: mesh 0.5 mm → 0.4, 0.25 mm → 0.2, 0.1 mm → 0.1.</p>
 <p><strong>Emission and tracking settings</strong></p>
 <table>
@@ -1314,8 +1317,14 @@ Example: in the DGUN example test3 (400 mm drift tube), with tol_ρ = 0 the iter
 <td>Initial particle position (fraction of d)</td>
 <td>Position where the particles are placed (d × this value from the cathode surface)</td>
 </tr>
+<tr>
+<td>Calculate with the earlier method (up to 3.0.0b6)</td>
+<td>Uses the method of 3.0.0b6 and earlier for the electric field and the current near the cathode. Select it only to reproduce earlier results or to compare with them</td>
+</tr>
 </tbody>
 </table>
+<p>In 3.0.0b7, the calculation of the electric field and the current near the cathode was improved. The earlier method gave a current that was too large (about 2% for a planar diode with a 0.5 mm mesh, and up to 5% for an electron gun with a coarse mesh), so <strong>when you recalculate the same model, the current becomes about 1 to 3% smaller</strong>.
+When you show a result calculated with version 3.0.0b6 or earlier, the message &quot;This result was calculated with the earlier method (up to 3.0.0b6)&quot; appears.</p>
 <p>At the very bottom of the panel, the command that reproduces this calculation on the CLI and the check results are shown.</p>
 <hr />
 <h2 id="9-viewing-the-results">9. Viewing the results</h2>
@@ -1536,7 +1545,7 @@ Example: in the DGUN example test3 (400 mm drift tube), with tol_ρ = 0 the iter
 <p>On import, the emission surface of DGUN electrode 1 becomes <strong>cathode</strong>, the rest of electrode 1 becomes <strong>focus</strong> (same potential), and the second electrode becomes <strong>anode</strong> (the third and later electrodes are elec3 ...). The magnetic field becomes &quot;Import (field map file)&quot; (the field map placed in the <code>inputs\</code> folder of the data folder), and the relaxation factor α is set to the guide value for the mesh.</p>
 <figure><img loading="lazy" width="1440" height="900" src="manual_images_en/dgun_project.png" alt="Imported DGUN test3 electric field (Physics tab)" /><figcaption>Imported DGUN test3 electric field (Physics tab)</figcaption></figure>
 <p>You can run the full calculation as it is. (Refining near the cathode makes α smaller, so it takes about 150 to 200 iterations.)
-The figure below shows the result of the DGUN test3 calculation (space-charge density ρ, log scale). The beam current was 55.703 A (DGUN: 55.30 A; difference +0.7%; converged in 176 iterations).</p>
+The figure below shows the result of the DGUN test3 calculation (space-charge density ρ, log scale). The beam current was 55.078 A (DGUN: 55.30 A; difference -0.4%; converged in 155 iterations).</p>
 <figure><img loading="lazy" width="1440" height="900" src="manual_images_en/dgun_results.png" alt="DGUN test3 calculation result" /><figcaption>DGUN test3 calculation result</figcaption></figure>
 <blockquote class="tip"><p><strong>Tip</strong>: To compare with the DGUN output, use <code>examples\dgun_test3\compare_beam.py --result &lt;path of result.h5&gt;</code>.
 You can compare the beam current, equipotential lines, surface field, envelope and cross section with the DGUN output (see <code>examples\dgun_test3\README.md</code> for details).</p>
@@ -1622,15 +1631,16 @@ Drag one point onto another point to overlap them, or select two points and add 
 </ul>
 <h3 id="the-assigned-closed-region-was-not-found-appears">&quot;The assigned closed region was not found&quot; appears</h3>
 <p>The shape was changed a lot after the kinds were assigned, so the closed region can no longer be identified. In the Physics tab, select that closed region again and assign its kind again, or delete the &quot;not found&quot; row in the table.
-&quot;The closed region was found again by a representative point&quot; is a warning. Check the colors in the figure to confirm that the assignment is what you intended.</p>
+&quot;The assigned closed region was divided into N regions&quot; appears when you later draw a line across a closed region that already has a kind. TGUN does not choose one of the parts for you, so assign the kind again (the current of a coil is the total current of each region).
+&quot;The closed region was found again&quot; is a warning. Check the colors in the figure to confirm that the assignment is what you intended.</p>
 <h3 id="a-unit-error-appears-in-a-value-field">A unit error appears in a value field</h3>
 <p>A parameter without a unit is written in a field such as voltage or current. Either add a unit to the parameter (<code>Va = 10 kV</code>), or write the value in the field as <code>Vn * 1 V</code> (<a href="#55-parameters-and-expressions">Section 5.5</a>).</p>
 <h3 id="the-calculation-does-not-converge-not-converged">The calculation does not converge (&quot;not converged&quot;)</h3>
 <p>Try making the relaxation factor α smaller (&quot;Use guide&quot;), or increasing the maximum number of iterations (default 300). If the calculation starts to diverge, α is reduced automatically (the log shows &quot;divergence tendency detected&quot;, and a dashed vertical line appears in the convergence graph). When the mesh is made finer, make α smaller too. The &quot;Unmet criteria&quot; line in the log shows the last remaining quantities (dI, dJ and the space-charge residual).</p>
 <h3 id="improving-the-accuracy-of-the-beam-current">Improving the accuracy of the beam current</h3>
-<p>The &quot;Size near the cathode&quot; setting in the Mesh tab is effective. Accuracy improves with far fewer elements than refining the whole mesh. After refining, set α to the guide value.</p>
-<h3 id="particles-move-away-from-the-axis-and-the-center-of-the-beam-becomes-empty-doughnut-shape">Particles move away from the axis and the center of the beam becomes empty (doughnut shape)</h3>
-<p>This is an error caused by a coarse mesh near the axis (it does not mean that particles crossed the axis). In the Mesh tab, set &quot;Size near the axis&quot; to about 1/10 of the beam radius at its narrowest point, and calculate again (see &quot;Refining near the axis&quot; in <a href="#7-generating-the-mesh">Chapter 7</a>).
+<p>The &quot;Size near the cathode&quot; setting in the Mesh tab is effective. Accuracy improves with far fewer elements than refining the whole mesh. After refining, set α to the guide value. The change in the current when you halve the size shows how large the remaining error is (see &quot;Accuracy of the emission current&quot; in <a href="#7-generating-the-mesh">Chapter 7</a>).</p>
+<h3 id="the-beam-at-the-exit-gathers-too-much-at-the-axis-or-its-center-becomes-empty-doughnut-shape">The beam at the exit gathers too much at the axis, or its center becomes empty (doughnut shape)</h3>
+<p>This is an error that appears when the mesh near the axis is coarse (an empty center occurs mainly in results of the method up to 3.0.0b6). In the Mesh tab, set &quot;Size near the axis&quot; to about 1/10 of the beam radius at its narrowest point, and calculate again (see &quot;Refining near the axis&quot; in <a href="#7-generating-the-mesh">Chapter 7</a>).
 If the distribution at the exit no longer changes when the mesh is refined further, it is the answer for this model (the current density at the center can still be lower than around it).</p>
 <h3 id="the-nonlinear-magnetic-calculation-did-not-converge-in-n-iterations-appears">&quot;The nonlinear magnetic calculation did not converge in N iterations&quot; appears</h3>
 <p>This is a warning that the magnetic field calculation with a saturable magnetic material did not converge within the iteration limit. The calculation continues with the last solution, but the magnetic field contains errors. Check that Js and χ0 are not extreme values, and that the magnetic mesh is not too coarse.</p>
@@ -1720,6 +1730,10 @@ In the Sketch tab, only the geometry of the current &quot;Domain&quot; (electric
 <tr>
 <td>Esc</td>
 <td>Discard the drawing in progress, then exit the tool</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Start the last tool again</td>
 </tr>
 <tr>
 <td>Delete</td>
@@ -1943,12 +1957,12 @@ In the Sketch tab, only the geometry of the current &quot;Domain&quot; (electric
 <li><code>-p</code>, <code>-i</code> and <code>-o</code> can also be written as <code>--project</code> (input), <code>--input</code> (result) and <code>--output</code> (output).</li>
 <li>Length arguments are always in <strong>SI units (m)</strong> for every command (not mm as in the GUI). The only exception is the DGUN import (mm).</li>
 </ul>
-<p><strong>Try it first</strong> (make the input from the example model and calculate; about 15 seconds):</p>
+<p><strong>Try it first</strong> (make the input from the example model and calculate; about 30 seconds):</p>
 <pre><code class="language-bash">tgun convert examples\gun_with_solenoid\gun_with_solenoid.tgun -o work\gun.tgunproj
 tgun run -p work\gun.tgunproj -o work\gun.h5
 tgun beam -i work\gun.h5 --what summary
 </code></pre>
-<p>The calculation converges in 29 iterations, and the last line is <code>I_total = 7.686871e+01 A (converged)</code> (the same value as in the GUI tutorial).</p>
+<p>The calculation converges in 54 iterations, and the last line is <code>I_total = 7.481015e+01 A (converged)</code> (the same value as in the GUI tutorial).</p>
 <p>List of commands:</p>
 <table>
 <thead>
@@ -2216,13 +2230,14 @@ B map sampled on 201x101 grid
 cathode refine: size = 1 mm, dist = 10 mm
 mesh written: gun_e.msh
 dt = 2.630e-12 s, electrodes = {'Cathode': -200000.0, 'Wehnelt': -200000.0, 'Anode': 0.0}, cathode = 'Cathode'
-[iter] k=1 I_total=1.555862e+02 dI=inf dJ=inf drho=1.000e+00 res=1.000e+00
-[iter] k=2 I_total=1.612142e+02 dI=8.293e-02 dJ=1.898e-01 drho=6.280e-01 res=8.483e-01
+E field at nodes: quadratic fit
+[iter] k=1 I_total=1.461538e+02 dI=inf dJ=inf drho=1.000e+00 res=1.000e+00
+[iter] k=2 I_total=1.555237e+02 dI=1.381e-01 dJ=1.855e-01 drho=6.317e-01 res=8.462e-01
  ...
-[iter] k=29 I_total=7.686871e+01 dI=5.137e-05 dJ=6.014e-05 drho=2.716e-04 res=6.791e-04
-[iter] converged at k=29
+[iter] k=54 I_total=7.481015e+01 dI=4.158e-08 dJ=1.315e-07 drho=2.585e-04 res=6.463e-04
+[iter] converged at k=54
 result written: gun.h5
-I_total = 7.686871e+01 A (converged)
+I_total = 7.481015e+01 A (converged)
 </code></pre>
 <p>The <code>[iter]</code> lines give the values for each iteration. They are the same as in the convergence graph of the GUI (<a href="#82-during-and-after-the-calculation">Section 8.2</a>). <code>k</code> is the iteration number, <code>I_total</code> is the emitted current [A], <code>dI</code> and <code>dJ</code> are the relative changes of the current and of the current density from the previous iteration, <code>drho</code> is the change of the space charge, and <code>res</code> is the residual of the space charge. The last line is the result. <code>(converged)</code> means converged; <code>(NOT converged)</code> means the calculation was stopped at the upper limit of the iterations.</p>
 <p><strong>Exit codes</strong> (used to judge the result in a script):</p>
@@ -2405,8 +2420,8 @@ tgun export -i gun.h5 -o area --shape area --z-range 0,0.04 --r-range 0,0.005 --
 # fields = V Ez Bz
 # units = SI (z,r[m] V[V] E[V/m] rho[C/m^3] B[T])
 # Columns: s distance z r V Ez Bz mask
-0.000000000e+00 0.000000000e+00 0.000000000e+00 0.000000000e+00 0.000000e+00 -3.514372e+05 2.779186e-03 1
-2.500000000e-01 1.000000000e-02 1.000000000e-02 0.000000000e+00 8.982020e+03 -6.582072e+05 9.952325e-03 1
+0.000000000e+00 0.000000000e+00 0.000000000e+00 0.000000000e+00 0.000000e+00 -2.793961e+05 2.779186e-03 1
+2.500000000e-01 1.000000000e-02 1.000000000e-02 0.000000000e+00 8.986481e+03 -6.561115e+05 9.952325e-03 1
 </code></pre>
 <p>Lines beginning with <code>#</code> are comments, and the <code>Columns:</code> line gives the column names. <code>s</code> is the position along the line (0 to 1), <code>distance</code> is the distance from the start point [m], and <code>mask</code> is 1 if the point is inside the electric computational domain, or 0 if it is outside (for example, inside an electrode).</p>
 <p><strong>beam - beam diagnostics</strong></p>
@@ -2442,12 +2457,12 @@ tgun beam -i gun.h5 --what cut --cut 0.03 -o cut.txt --plot phase.png
 </table>
 <p>If <code>-o</code> is omitted, the output is written next to the result as <code>name_envelope.txt</code> or <code>name_cut.txt</code>. With <code>--plot</code>, a figure (<code>.png</code>) is also created.</p>
 <p>Output of <code>summary</code>:</p>
-<pre><code>I_total      = 76.8687 A (converged=True)
+<pre><code>I_total      = 74.8101 A (converged=True)
 dV           = 200000 V (V_cathode=-200000 V)
-perveance    = 8.5942e-07 A/V^1.5 (0.8594 microperv)
+perveance    = 8.3640e-07 A/V^1.5 (0.8364 microperv)
 particles    = 32 (exited 32, max_steps 0)
-exit r mean  = 0.00609325 m / max 0.00935684 m
-exit Ekin    = 194909 eV (mean)
+exit r mean  = 0.00600578 m / max 0.00792294 m
+exit Ekin    = 194817 eV (mean)
 </code></pre>
 <p>The columns of <code>envelope</code> are <code>z</code>, <code>r_edge</code> (radius of the outermost particle), <code>r_rms</code> (rms radius weighted by current), <code>I_pass</code> (current passing the plane [A]), and <code>n_rays</code> (number of particles passing). The columns of <code>cut</code> are <code>pid</code> (particle number), <code>r</code>, <code>rp</code> (slope dr/dz), <code>I</code> (current of the particle [A]) and <code>ekin_eV</code> (kinetic energy [eV]), and the rms emittance is also printed on the screen. The values are the same as in &quot;Beam Diagnostics&quot; in the GUI (<a href="#96-beam-diagnostics">Section 9.6</a>).</p>
 <h3 id="b6-import-import-dgun-and-import-b">B.6 Import: import-dgun and import-b</h3>
@@ -2563,7 +2578,7 @@ tgun run -p model.tgunproj -o again.h5
     tgun run -p &quot;sweep\v$v.tgunproj&quot; -o &quot;sweep\v$v.h5&quot; | Select-String &quot;I_total = &quot;
 }
 </code></pre>
-<p><code>Select-String &quot;I_total = &quot;</code> extracts only the result line (for example <code>I_total = 1.336526e+00 A (converged)</code>). In the distributed version, replace <code>tgun</code> with the full path of <code>TGUN.exe</code> (for example <code>&amp; &quot;C:\TGUN\TGUN.exe&quot; convert ...</code>).</p>
+<p><code>Select-String &quot;I_total = &quot;</code> extracts only the result line (for example <code>I_total = 1.308888e+00 A (converged)</code>). In the distributed version, replace <code>tgun</code> with the full path of <code>TGUN.exe</code> (for example <code>&amp; &quot;C:\TGUN\TGUN.exe&quot; convert ...</code>).</p>
 <p>Python (checks convergence with the exit code and reads the current from the result file):</p>
 <pre><code class="language-python">import subprocess
 import h5py                      # pip install h5py
@@ -2579,10 +2594,10 @@ for va in (8, 10, 12, 15):
     print(f&quot;Va = {va} kV: I = {current:.4f} A&quot; + (&quot;&quot; if code == 0 else &quot; (not converged)&quot;))
 </code></pre>
 <p>Output for the planar diode model (gap 10 mm, radius 5 mm):</p>
-<pre><code>Va = 8 kV: I = 1.3365 A
-Va = 10 kV: I = 1.8662 A
-Va = 12 kV: I = 2.4533 A
-Va = 15 kV: I = 3.4264 A
+<pre><code>Va = 8 kV: I = 1.3089 A
+Va = 10 kV: I = 1.8272 A
+Va = 12 kV: I = 2.4025 A
+Va = 15 kV: I = 3.3559 A
 </code></pre>
 <p>In a space-charge-limited electron gun, the current is proportional to the voltage to the power 1.5 (constant perveance). The output above agrees well with this: the current ratio of 15 kV to 8 kV, 2.564, matches the 1.5 power of the voltage ratio (2.567).</p>
 <blockquote class="tip"><p><strong>Tip</strong>: To sweep two or more parameters, repeat <code>--set</code> (<code>--set &quot;Va=12 kV&quot; --set &quot;gap=8 mm&quot;</code>).
@@ -2594,14 +2609,14 @@ Coil currents and electrode voltages can be swept in the same way if they are ma
 python tune_perveance.py
 </code></pre>
 <pre><code>Target 1 uP (tolerance 0.5%). Adjusting d_an (now 70 mm)
-  d_an =  70.0000 mm  -&gt;  0.8594 uP (-14.06%)
-  d_an =  63.0000 mm  -&gt;  1.0342 uP (+3.42%)
-  d_an =  64.2715 mm  -&gt;  0.9960 uP (-0.40%)
-Matched: d_an = 64.27 mm
+  d_an =  70.0000 mm  -&gt;  0.8364 uP (-16.36%)
+  d_an =  63.0000 mm  -&gt;  1.0066 uP (+0.66%)
+  d_an =  63.2486 mm  -&gt;  0.9994 uP (-0.06%)
+Matched: d_an = 63.25 mm
 Input for this value (with coil): work\tuned.tgunproj
-To apply this to the model, set d_an to 64.27 mm in the parameter table of the GUI
+To apply this to the model, set d_an to 63.25 mm in the parameter table of the GUI
 </code></pre>
-<p>The fit takes three calculations (about 50 seconds). The script repeats the following three commands (it runs with only the Python standard library; the model is not changed).</p>
+<p>The fit takes three calculations (1 to 2 minutes). The script repeats the following three commands (it runs with only the Python standard library; the model is not changed).</p>
 <pre><code class="language-bash">tgun convert gun_with_solenoid.tgun -o work\case.tgunproj --set &quot;d_an=63 mm&quot; --set &quot;I_coil=0&quot;
 tgun run     -p work\case.tgunproj -o work\case.h5
 tgun beam    -i work\case.h5 --what summary
@@ -3136,6 +3151,13 @@ The table also gives the corresponding GUI fields (<a href="#83-calculation-sett
 <td>Initial particle position (fraction of d)</td>
 </tr>
 <tr>
+<td><code>legacy_field</code></td>
+<td>emission</td>
+<td><code>false</code></td>
+<td>If <code>true</code>, the electric field and the current near the cathode are calculated with the method of 3.0.0b6 and earlier (to reproduce earlier results)</td>
+<td>Calculate with the earlier method</td>
+</tr>
+<tr>
 <td><code>dt_safety</code></td>
 <td>tracking</td>
 <td><code>0.3</code></td>
@@ -3269,16 +3291,16 @@ for gap in (8.0, 10.0, 12.0):
         json.dump(diode(gap, 5.0, 10e3), f, indent=1)
     out = subprocess.run([TGUN, &quot;run&quot;, &quot;-p&quot;, f&quot;{name}.tgunproj&quot;, &quot;-o&quot;, f&quot;{name}.h5&quot;],
                          capture_output=True, text=True)
-    last = out.stdout.strip().splitlines()[-1]          # I_total = 1.866170e+00 A (converged)
+    last = out.stdout.strip().splitlines()[-1]          # I_total = 1.827223e+00 A (converged)
     print(f&quot;gap = {gap:g} mm: {last}&quot;)
 </code></pre>
-<pre><code>gap = 8 mm: I_total = 2.924790e+00 A (converged)
-gap = 10 mm: I_total = 1.866170e+00 A (converged)
-gap = 12 mm: I_total = 1.292666e+00 A (converged)
+<pre><code>gap = 8 mm: I_total = 2.860635e+00 A (converged)
+gap = 10 mm: I_total = 1.827223e+00 A (converged)
+gap = 12 mm: I_total = 1.269841e+00 A (converged)
 </code></pre>
 <p>The current of a space-charge-limited planar diode is inversely proportional to the square of the gap (Child–Langmuir law).
-The product current × gap² is 187.2, 186.6 and 186.1 (A·mm²), which agree to within 0.6%.</p>
-<footer>TGUN 3.0.0b5 User Manual (built on 2026-12-17)</footer>
+The product current × gap² is 183.1, 182.7 and 182.9 (A·mm²), which agree to within 0.2%.</p>
+<footer>TGUN 3.0.0b7 User Manual (built on 2026-12-30)</footer>
 </article></main>
 <button id="top" type="button" title="Top">↑</button>
 <div id="zoom"><img alt=""></div>

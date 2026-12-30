@@ -85,7 +85,7 @@ footer { color: var(--muted); font-size: .85em; margin-top: 3em; padding-top: 1e
 <body>
 <button id="menu" type="button">☰ 目次</button>
 <nav id="toc">
-<div class="brand"><b>TGUN</b><span>ユーザーマニュアル ／ Version 3.0.0b5</span></div>
+<div class="brand"><b>TGUN</b><span>ユーザーマニュアル ／ Version 3.0.0b7</span></div>
 <ul>
 <li class="h2" data-chapter="1-tgun-でできること"><a href="#1-tgun-でできること">1. TGUN でできること</a></li>
 <li class="h3" data-chapter="1-tgun-でできること"><a href="#軸対称と座標">軸対称と座標</a></li>
@@ -148,7 +148,7 @@ footer { color: var(--muted); font-size: .85em; margin-top: 3em; padding-top: 1e
 <li class="h3" data-chapter="12-困ったときは"><a href="#値の欄で単位の誤りが出る">値の欄で「単位」の誤りが出る</a></li>
 <li class="h3" data-chapter="12-困ったときは"><a href="#計算が収束しない未収束になる">計算が収束しない（「未収束」になる）</a></li>
 <li class="h3" data-chapter="12-困ったときは"><a href="#ビーム電流の精度を上げたい">ビーム電流の精度を上げたい</a></li>
-<li class="h3" data-chapter="12-困ったときは"><a href="#粒子が軸から離れビームの中心が空ドーナツ型になる">粒子が軸から離れ、ビームの中心が空（ドーナツ型）になる</a></li>
+<li class="h3" data-chapter="12-困ったときは"><a href="#出口のビームが軸に集まりすぎる中心が空ドーナツ型になる">出口のビームが軸に集まりすぎる・中心が空（ドーナツ型）になる</a></li>
 <li class="h3" data-chapter="12-困ったときは"><a href="#非線形の磁場計算が-n-回で収束しませんでしたと出る">「非線形の磁場計算が N 回で収束しませんでした」と出る</a></li>
 <li class="h3" data-chapter="12-困ったときは"><a href="#磁性体を使った磁場の精度が気になる">磁性体を使った磁場の精度が気になる</a></li>
 <li class="h3" data-chapter="12-困ったときは"><a href="#計算を途中で止めたい">計算を途中で止めたい</a></li>
@@ -192,7 +192,7 @@ footer { color: var(--muted); font-size: .85em; margin-top: 3em; padding-top: 1e
 <p>画面の例に出てくる <code>W:\tgun\…</code> は説明用の作業フォルダです。自分のフォルダに読み替えてください。</p>
 <hr />
 <h2 id="1-tgun-でできること">1. TGUN でできること</h2>
-<p>TGUN は、<strong>軸対称（z-r の 2 次元）の熱電子銃</strong>を設計するためのシミュレーションソフトです。有限要素法（FEM）で場を計算し、カソードから出た電子の軌道を追跡します。EGUN / DGUN と同じ種類の計算を、形状を描きながら行えます（DGUN との比較検証済み。カソード近傍を細かくしたメッシュで、ビーム電流の差は 1% 以内）。</p>
+<p>TGUN は、<strong>軸対称（z-r の 2 次元）の熱電子銃</strong>を設計するためのシミュレーションソフトです。有限要素法（FEM）で場を計算し、カソードから出た電子の軌道を追跡します。EGUN / DGUN と同じ種類の計算を、形状を描きながら行えます（DGUN との比較検証済み。ビーム電流の差は 0.5% 以内）。</p>
 <p>計算の中身は次のとおりです。</p>
 <ol>
 <li><strong>静電場</strong>: 電極の電圧と空間電荷 ρ からポアソン方程式を解き、電位 V と電界 E を求めます。</li>
@@ -394,7 +394,7 @@ tgun-gui C:\work\gun.tgun
 <p>管理のタブには「パラメータ」（パラメータの表。<a href="#55-パラメータと式">5.5 節</a>）があります。表示と管理のタブは、開いても今の作業（スケッチ・物理…）を変えません。</p>
 <hr />
 <h2 id="4-チュートリアル-例題を計算する">4. チュートリアル: 例題を計算する</h2>
-<p>TGUN に付いている例題 <strong>gun_with_solenoid</strong>（ピアス型の電子銃 ＋ ヨークつきのソレノイド）を開き、メッシュを作り、計算して、結果を見るまでを一通りやってみます。計算は 1 回 15 秒ほどで終わります。</p>
+<p>TGUN に付いている例題 <strong>gun_with_solenoid</strong>（ピアス型の電子銃 ＋ ヨークつきのソレノイド）を開き、メッシュを作り、計算して、結果を見るまでを一通りやってみます。計算は 1 回 30 秒ほどで終わります。</p>
 <p>例題の構成（r-z の断面。寸法は mm）:</p>
 <pre><code>電場   カソード Cathode（-200 kV）  球面。半径 30、曲率半径 60
        ウェネルト Wehnelt（-200 kV） カソードの縁から 45 度に開くフォーカス電極
@@ -402,7 +402,7 @@ tgun-gui C:\work\gun.tgun
 磁場   コイル Coil（5000 A）         z = 100〜280、r = 140〜190
        ヨーク Yoke（磁性体・飽和）   コイルを囲む厚さ 10 の鉄。z = 80〜300
 </code></pre>
-<p>カソードから出た約 77 A のビームを、半径 15 mm のビームパイプに通します。<strong>ソレノイドが無いとビームの半分がパイプの壁に当たり、ソレノイドを入れると全部が通ります</strong>（4.8 節で比べます）。</p>
+<p>カソードから出た約 75 A のビームを、半径 15 mm のビームパイプに通します。<strong>ソレノイドが無いとビームの半分がパイプの壁に当たり、ソレノイドを入れると全部が通ります</strong>（4.8 節で比べます）。</p>
 <p>この例題の形状は、<strong>寸法とパラメータ</strong>で決まっています。カソードの半径やアノードの位置、加速電圧、コイルの電流はパラメータなので、値を 1 つ書き換えるだけで形状や条件が変わります。</p>
 <h3 id="41-例題を開く">4.1 例題を開く</h3>
 <ol>
@@ -484,7 +484,7 @@ Cathode と Wehnelt の電圧の欄には式 <code>-Va</code> が書いてあり
 <figure><img loading="lazy" width="520" height="650" src="manual_images/run_confirm.png" alt="実行の前の確認" /><figcaption>実行の前の確認</figcaption></figure>
 <p>計算中は、右のパネルの<strong>収束グラフ</strong>が反復ごとに伸びていきます。その上に「実行中: 反復 k/最大」と、そのときの電流 I_total が出ます。リボンの「ログ」を押すと、計算のログが画面の下に出ます。止めたいときは「停止」（次の反復の区切りで止まる）か「強制停止」を押します。</p>
 <figure><img loading="lazy" width="1440" height="900" src="manual_images/tut_running.png" alt="計算中の画面（ログを出したところ）" /><figcaption>計算中の画面（ログを出したところ）</figcaption></figure>
-<p>終わると「完了（収束）」になり、グラフの下に I_total・パービアンス・出口のエネルギーと半径・計算時間が出ます。この例題では、30 回ほどの反復で収束し、電流は約 76.9 A（パービアンス 0.86 µP）になります。</p>
+<p>終わると「完了（収束）」になり、グラフの下に I_total・パービアンス・出口のエネルギーと半径・計算時間が出ます。この例題では、50 回ほどの反復で収束し、電流は約 74.8 A（パービアンス 0.84 µP）になります。</p>
 <figure><img loading="lazy" width="1440" height="900" src="manual_images/tut_run_done.png" alt="計算の完了" /><figcaption>計算の完了</figcaption></figure>
 <p>収束グラフの見方:</p>
 <ul>
@@ -525,7 +525,7 @@ Cathode と Wehnelt の電圧の欄には式 <code>-Va</code> が書いてあり
 <ol>
 <li>「作成」のパネルでツールを選びます（▼ の付いたボタンは、押すと仲間のツールの一覧が出ます）。ステータスバーに、次の操作が案内されます。</li>
 <li>画面をクリックして、点を順に決めます。既存の点・線の近くをクリックすると、端点・中点・線の上などに吸い付きます。</li>
-<li>図形ができたら、続けて次の図形を描けます。<strong>Esc</strong> でツールを終えます。</li>
+<li>図形ができたら、続けて次の図形を描けます。<strong>Esc</strong> でツールを終えます。<strong>スペースキー</strong>で、直前のツールをもう一度始められます。</li>
 </ol>
 <table>
 <thead>
@@ -696,6 +696,7 @@ r &lt; 0 にはみ出させないでください（検査で誤りになりま�
 </table>
 <ul>
 <li>寸法の値を直すには、画面の<strong>寸法の数字をダブルクリック</strong>します。</li>
+<li>ほかの寸法や拘束のために、その値にできないときは、形は変わらず、画面の下に理由と「およそどこまでなら変えられるか」が出ます。</li>
 <li>値にパラメータの名前や式を入れると、寸法の文字に <code>fx:</code> が付き、パラメータに追従します。</li>
 <li>入力ウィンドウの「従動（参照）」にチェックを入れると、形を決めずに今の値を測るだけの寸法（括弧付き）になります。</li>
 </ul>
@@ -1042,7 +1043,7 @@ sat_max は最大の飽和度）と、最後に「非線形の磁場計算: N �
 </tr>
 <tr>
 <td>カソード近傍の大きさ（電場）</td>
-<td>カソードの曲線の近くだけ、この大きさまで細かくします（<code>0 mm</code> = 使わない）。放出電流の精度が大きく上がります（平板ダイオードで誤差 +2.4% → +1.4%）</td>
+<td>カソードの曲線の近くだけ、この大きさまで細かくします（<code>0 mm</code> = 使わない）。カソードの電流密度の分布が細かく分かり、放出電流の精度も上がります（目安はカソードの半径の 1/30〜1/50。下の「放出電流の精度」）</td>
 </tr>
 <tr>
 <td>細分化の距離（電場）</td>
@@ -1059,7 +1060,8 @@ sat_max は最大の飽和度）と、最後に「非線形の磁場計算: N �
 </tbody>
 </table>
 <p><strong>領域ごとの大きさ</strong>: 物理のタブで、閉領域ごとにメッシュの大きさを決められます（<a href="#65-領域の表と検査">6.5 節</a>）。決めていない領域は上の「大きさ」です。2 つの領域が接する境界は、細かいほうの大きさになります。カソード近傍の細分化と一緒に使えます（カソードの近くは、どちらか細かいほう）。実行の前の確認に「領域ごとのメッシュの大きさ」として出ます。</p>
-<p><strong>軸の近くを細かくする</strong>: ビームを細く絞る計算で軸の近くのメッシュが粗いと、軸の近くの電場の誤差が粒子を軸から押し出し、出口のビームの中心が空（ドーナツ型）になることがあります。「軸近傍の大きさ」に、ビームの一番細い所の半径の 1/10 くらいを入れ、「軸からの距離」は <code>0 mm</code>（自動）のままにします。その半分の大きさでも計算し、出口の分布が変わらないことを確かめてください。例えば、全体 2 mm のメッシュで中心が空になった 200 kV・124 A の電子銃では、軸近傍を 0.25 mm にすると（節点 約 12,000）、全体を 0.25 mm にした計算（節点 約 84,000）とほぼ同じ分布になりました。カソード近傍・領域ごとの大きさと一緒に使えます（重なる所は細かいほう）。</p>
+<p><strong>軸の近くを細かくする</strong>: ビームを細く絞る計算で軸の近くのメッシュが粗いと、軸の近くの電場の誤差で、出口のビームの電流が軸に集まりすぎることがあります（3.0.0b6 までの方式では逆に、中心が空のドーナツ型になります）。「軸近傍の大きさ」に、ビームの一番細い所の半径の 1/10 くらいを入れ、「軸からの距離」は <code>0 mm</code>（自動）のままにします。その半分の大きさでも計算し、出口の分布が変わらないことを確かめてください。例えば、ビームを強く絞る 200 kV・122 A の電子銃では、電流の 25% が入る半径が、全体 2 mm のメッシュで 2.4 mm になりました。軸近傍を 0.25 mm にすると 8.9 mm、軸を細かくせずに全体を 1 mm・0.5 mm にすると 7.9 mm・8.8 mm です。カソード近傍・領域ごとの大きさと一緒に使えます（重なる所は細かいほう）。</p>
+<p><strong>放出電流の精度</strong>: 電流の誤差は、カソードの近くのメッシュの大きさで決まります。間隔 10 mm の平板のダイオードを 0.5 mm のメッシュで計算すると、理論値（Child–Langmuir 則。相対論を含む）との差は約 0.1% です。例題 gun_with_solenoid（カソードの半径 30 mm、カソード近傍 1 mm）では約 0.5% です。自分のモデルでの誤差は、カソード近傍の大きさを半分にしてもう一度計算し、電流がどれだけ変わるかで見積もれます。放出面の縁が平らな電極と段差なくつながっている形など、縁に電流が集中するモデルでは、もっと細かいメッシュが要ります（細かくするほど、縁の分だけ電流が増えていきます）。</p>
 <p>欄に書いた値は、Enter を押すか、別の欄に移ると反映されます。書いたままリボンの「生成」などのボタンを押しても、その値が反映されてから始まります。</p>
 <p>カソード近傍を細かくしたときの欄（DGUN の取り込みの例）:</p>
 <figure><img loading="lazy" width="400" height="297" src="manual_images/mesh_panel_refine.png" alt="カソード近傍の細分化" /><figcaption>カソード近傍の細分化</figcaption></figure>
@@ -1154,7 +1156,7 @@ sat_max は最大の飽和度）と、最後に「非線形の磁場計算: N �
 </ul>
 <h3 id="83-計算の設定">8.3 計算の設定</h3>
 <p>右のパネルの下の方で、計算の設定を変えられます。空欄の欄は既定値（薄い字の「既定 …」）を使います。値を入れて Enter で反映、空にすると既定に戻ります。設定はモデルに保存されます。</p>
-<figure><img loading="lazy" width="400" height="1146" src="manual_images/run_panel.png" alt="計算の右のパネル（状態・収束グラフ・設定）" /><figcaption>計算の右のパネル（状態・収束グラフ・設定）</figcaption></figure>
+<figure><img loading="lazy" width="400" height="1171" src="manual_images/run_panel.png" alt="計算の右のパネル（状態・収束グラフ・設定）" /><figcaption>計算の右のパネル（状態・収束グラフ・設定）</figcaption></figure>
 <p><strong>収束の設定（空間電荷の反復）</strong></p>
 <table>
 <thead>
@@ -1191,8 +1193,8 @@ sat_max は最大の飽和度）と、最後に「非線形の磁場計算: N �
 </tbody>
 </table>
 <p>カソードの電流（I・J）は早く決まりますが、ドリフト管の中のビームはその後もしばらく変わります。
-tol_ρ はそれを見るための判定です。0 にすると I と J だけで止まるので反復は短くなりますが、ドリフト管の中のビームの形（脈動の波長など）は収束していないことがあります（このとき要約に「空間電荷の残差 …（大きい）」と出ます）。例: DGUN 例題 test3（ドリフト管 400 mm）では、tol_ρ = 0 だと 16〜29 回で止まり脈動の波長が 3〜17% ずれますが、
-tol_ρ = 0.001 では 39 回で収束し、波長は理論値と 0.3% 以内で合います。</p>
+tol_ρ はそれを見るための判定です。0 にすると I と J だけで止まるので反復は短くなりますが、ドリフト管の中のビームの形（脈動の波長など）は収束していないことがあります（このとき要約に「空間電荷の残差 …（大きい）」と出ます）。例: DGUN 例題 test3（ドリフト管 400 mm）では、tol_ρ = 0 だと 19 回（α = 0.4）や 53 回（α = 0.2）で止まり、脈動の波長が
+2〜8% ずれます。tol_ρ = 0.001 では 51 回で収束し、さらに反復しても波長は変わりません（理論値との差は 1% 以内）。</p>
 <p>α の目安: メッシュ 0.5 mm → 0.4、0.25 mm → 0.2、0.1 mm → 0.1。</p>
 <p><strong>放出・追跡の設定</strong></p>
 <table>
@@ -1231,8 +1233,14 @@ tol_ρ = 0.001 では 39 回で収束し、波長は理論値と 0.3% 以内で�
 <td>粒子の初期位置（d 比）</td>
 <td>粒子を置く位置（カソード面から d × この値）</td>
 </tr>
+<tr>
+<td>以前の方式で計算する（3.0.0b6 まで）</td>
+<td>カソードの近くの電場と電流の求め方を、3.0.0b6 までの方式にします。以前の結果を再現するとき・以前の結果と比べるときだけ入れます</td>
+</tr>
 </tbody>
 </table>
+<p>3.0.0b7 で、カソードの近くの電場と電流の求め方を改良しました。以前の方式は電流が大きめに出ていたので（平板のダイオード 0.5 mm で約 2%、メッシュの粗い電子銃では 5% になることもあります）、<strong>同じモデルを計算し直すと、電流が 1〜3% ほど下がります</strong>。
+3.0.0b6 までの版で計算した結果を表示すると、「以前の計算方式（3.0.0b6 まで）の結果です」と出ます。</p>
 <p>パネルの一番下に、この計算を CLI で再現するコマンドと、検査の結果が出ます。</p>
 <hr />
 <h2 id="9-結果を見る">9. 結果を見る</h2>
@@ -1454,8 +1462,8 @@ Bz・Br・|B| が出ます（ステータスバーにも出ます）。磁性体
 <p>取り込むと、DGUN の電極 1 の放出面が <strong>cathode</strong>、電極 1 の残りが <strong>focus</strong>（同じ電位）、2 つ目の電極が <strong>anode</strong>
 （3 つ目以降は elec3 …）になります。磁場は「磁場マップを取り込む」（データフォルダの <code>inputs\</code> に置いた磁場マップ）になり、緩和係数 α はメッシュに合わせた目安に設定されます。</p>
 <figure><img loading="lazy" width="1440" height="900" src="manual_images/dgun_project.png" alt="取り込んだ DGUN test3 の電場（物理のタブ）" /><figcaption>取り込んだ DGUN test3 の電場（物理のタブ）</figcaption></figure>
-<p>そのまま全計算できます（カソード近傍を細かくすると α が小さくなるので 150〜200 回ほどかかります）。下の図は DGUN test3 を計算した結果（空間電荷密度 ρ、対数表示）です。ビーム電流は 55.703 A
-（DGUN は 55.30 A。差 +0.7%。176 回で収束）でした。</p>
+<p>そのまま全計算できます（カソード近傍を細かくすると α が小さくなるので 150〜200 回ほどかかります）。下の図は DGUN test3 を計算した結果（空間電荷密度 ρ、対数表示）です。ビーム電流は 55.078 A
+（DGUN は 55.30 A。差 -0.4%。155 回で収束）でした。</p>
 <figure><img loading="lazy" width="1440" height="900" src="manual_images/dgun_results.png" alt="DGUN test3 の計算結果" /><figcaption>DGUN test3 の計算結果</figcaption></figure>
 <blockquote class="tip"><p><strong>ヒント</strong>: DGUN の出力と比べるには、<code>examples\dgun_test3\compare_beam.py --result &lt;結果の result.h5&gt;</code> を使います。ビーム電流・等電位線・表面の電界・エンベロープ・断面を DGUN の出力と比べられます（詳しくは <code>examples\dgun_test3\README.md</code>）。</p>
 </blockquote>
@@ -1536,7 +1544,8 @@ gun_tutorial.tgun.data\            データフォルダ
 <li><strong>磁場の与え方が「FEM で解く」なのに磁場の形状が無い</strong>: 磁場を使わないなら「磁場の与え方」を「なし」に。</li>
 </ul>
 <h3 id="割り当てた閉領域が見つかりませんと出る">「割り当てた閉領域が見つかりません」と出る</h3>
-<p>種別を割り当てた後で形状を大きく変えたため、どの閉領域のことか分からなくなっています。物理のタブで、その閉領域を選び直して種別を割り当て直すか、表の「見つからない」の行を消します。「閉領域を代表点で見つけ直しました」は警告です。割り当てが思ったとおりか、図の色で確かめてください。</p>
+<p>種別を割り当てた後で形状を大きく変えたため、どの閉領域のことか分からなくなっています。物理のタブで、その閉領域を選び直して種別を割り当て直すか、表の「見つからない」の行を消します。「割り当てた閉領域が N 個に分かれました」は、種別を割り当てた閉領域を後から線で分けたときに出ます。どちらに付けるかは
+TGUN では決めないので、同じように割り当て直してください（コイルの電流は、領域ごとの総電流です）。「閉領域を見つけ直しました」は警告です。割り当てが思ったとおりか、図の色で確かめてください。</p>
 <h3 id="値の欄で単位の誤りが出る">値の欄で「単位」の誤りが出る</h3>
 <p>単位の無いパラメータを、電圧・電流などの欄に書いています。パラメータに単位を付ける（<code>Va = 10 kV</code>）か、欄に <code>Vn * 1 V</code> のように書きます（<a href="#55-パラメータと式">5.5 節</a>）。</p>
 <h3 id="計算が収束しない未収束になる">計算が収束しない（「未収束」になる）</h3>
@@ -1544,9 +1553,9 @@ gun_tutorial.tgun.data\            データフォルダ
 α は自動で小さくなります（ログの「発散傾向を検知」、収束グラフの縦の破線）。メッシュを細かくしたときは、
 α も小さくします。ログの「満たしていない判定」に、最後に残った量（dI・dJ・空間電荷の残差）が出ます。</p>
 <h3 id="ビーム電流の精度を上げたい">ビーム電流の精度を上げたい</h3>
-<p>メッシュのタブの「カソード近傍の大きさ」が効果的です（全体を細かくするより、ずっと少ない要素数で精度が上がります）。細かくしたら α を目安に合わせます。</p>
-<h3 id="粒子が軸から離れビームの中心が空ドーナツ型になる">粒子が軸から離れ、ビームの中心が空（ドーナツ型）になる</h3>
-<p>軸の近くのメッシュの粗さによる誤差です（粒子が軸を越えたためではありません）。メッシュのタブの「軸近傍の大きさ」に、ビームの一番細い所の半径の 1/10 くらいを入れて計算し直します（<a href="#7-メッシュを作る">7 章</a>の「軸の近くを細かくする」）。さらに細かくしても出口の分布が変わらなければ、それがこのモデルの答えです（中心の電流密度が周りより低いこともあります）。</p>
+<p>メッシュのタブの「カソード近傍の大きさ」が効果的です（全体を細かくするより、ずっと少ない要素数で精度が上がります）。細かくしたら α を目安に合わせます。大きさを半分にしたときの電流の変化で、残っている誤差の大きさが分かります（<a href="#7-メッシュを作る">7 章</a>の「放出電流の精度」）。</p>
+<h3 id="出口のビームが軸に集まりすぎる中心が空ドーナツ型になる">出口のビームが軸に集まりすぎる・中心が空（ドーナツ型）になる</h3>
+<p>軸の近くのメッシュが粗いときに出る誤差です（中心が空になるのは、主に 3.0.0b6 までの方式の結果）。メッシュのタブの「軸近傍の大きさ」に、ビームの一番細い所の半径の 1/10 くらいを入れて計算し直します（<a href="#7-メッシュを作る">7 章</a>の「軸の近くを細かくする」）。さらに細かくしても出口の分布が変わらなければ、それがこのモデルの答えです（中心の電流密度が周りより低いこともあります）。</p>
 <h3 id="非線形の磁場計算が-n-回で収束しませんでしたと出る">「非線形の磁場計算が N 回で収束しませんでした」と出る</h3>
 <p>磁性体（飽和）のある磁場の計算が、反復の上限までに収束しなかったという警告です。計算は最後の解で続きますが、磁場に誤差があります。Js・χ0 が極端な値でないか、磁場のメッシュが粗すぎないかを確かめてください。</p>
 <h3 id="磁性体を使った磁場の精度が気になる">磁性体を使った磁場の精度が気になる</h3>
@@ -1634,6 +1643,10 @@ gun_tutorial.tgun.data\            データフォルダ
 <tr>
 <td>Esc</td>
 <td>描きかけを捨てる → ツールを終える</td>
+</tr>
+<tr>
+<td>スペース</td>
+<td>直前のツールをもう一度始める</td>
 </tr>
 <tr>
 <td>Delete</td>
@@ -1858,12 +1871,12 @@ TGUN のフォルダに移るか、<code>TGUN.exe</code> をフルパスで書�
 <li><code>-p</code>・<code>-i</code>・<code>-o</code> は、<code>--project</code>（入力）・<code>--input</code>（結果）・<code>--output</code>（出力）と書くこともできます。</li>
 <li>長さの引数は、どのコマンドも <strong>SI 単位（m）</strong> です（GUI の mm ではありません）。例外は DGUN の取り込み（mm）だけです。</li>
 </ul>
-<p><strong>まず試す</strong>（例題のモデルから入力を作って計算する。15 秒ほど）:</p>
+<p><strong>まず試す</strong>（例題のモデルから入力を作って計算する。30 秒ほど）:</p>
 <pre><code class="language-bash">tgun convert examples\gun_with_solenoid\gun_with_solenoid.tgun -o work\gun.tgunproj
 tgun run -p work\gun.tgunproj -o work\gun.h5
 tgun beam -i work\gun.h5 --what summary
 </code></pre>
-<p>29 回の反復で収束し、最後に <code>I_total = 7.686871e+01 A (converged)</code> と出ます（GUI のチュートリアルと同じ値です）。</p>
+<p>54 回の反復で収束し、最後に <code>I_total = 7.481015e+01 A (converged)</code> と出ます（GUI のチュートリアルと同じ値です）。</p>
 <p>コマンドの一覧:</p>
 <table>
 <thead>
@@ -2128,13 +2141,14 @@ B map sampled on 201x101 grid
 cathode refine: size = 1 mm, dist = 10 mm
 mesh written: gun_e.msh
 dt = 2.630e-12 s, electrodes = {'Cathode': -200000.0, 'Wehnelt': -200000.0, 'Anode': 0.0}, cathode = 'Cathode'
-[iter] k=1 I_total=1.555862e+02 dI=inf dJ=inf drho=1.000e+00 res=1.000e+00
-[iter] k=2 I_total=1.612142e+02 dI=8.293e-02 dJ=1.898e-01 drho=6.280e-01 res=8.483e-01
+E field at nodes: quadratic fit
+[iter] k=1 I_total=1.461538e+02 dI=inf dJ=inf drho=1.000e+00 res=1.000e+00
+[iter] k=2 I_total=1.555237e+02 dI=1.381e-01 dJ=1.855e-01 drho=6.317e-01 res=8.462e-01
  ...
-[iter] k=29 I_total=7.686871e+01 dI=5.137e-05 dJ=6.014e-05 drho=2.716e-04 res=6.791e-04
-[iter] converged at k=29
+[iter] k=54 I_total=7.481015e+01 dI=4.158e-08 dJ=1.315e-07 drho=2.585e-04 res=6.463e-04
+[iter] converged at k=54
 result written: gun.h5
-I_total = 7.686871e+01 A (converged)
+I_total = 7.481015e+01 A (converged)
 </code></pre>
 <p><code>[iter]</code> の行は反復ごとの値で、GUI の収束グラフと同じものです（<a href="#82-計算中と計算の後">8.2 節</a>）。<code>k</code> は反復の番号、
 <code>I_total</code> は放出電流 [A]、<code>dI</code>・<code>dJ</code> は電流と電流密度の前の回からの変化（相対値）、<code>drho</code> は空間電荷の変化、
@@ -2320,8 +2334,8 @@ tgun export -i gun.h5 -o area --shape area --z-range 0,0.04 --r-range 0,0.005 --
 # fields = V Ez Bz
 # units = SI (z,r[m] V[V] E[V/m] rho[C/m^3] B[T])
 # Columns: s distance z r V Ez Bz mask
-0.000000000e+00 0.000000000e+00 0.000000000e+00 0.000000000e+00 0.000000e+00 -3.514372e+05 2.779186e-03 1
-2.500000000e-01 1.000000000e-02 1.000000000e-02 0.000000000e+00 8.982020e+03 -6.582072e+05 9.952325e-03 1
+0.000000000e+00 0.000000000e+00 0.000000000e+00 0.000000000e+00 0.000000e+00 -2.793961e+05 2.779186e-03 1
+2.500000000e-01 1.000000000e-02 1.000000000e-02 0.000000000e+00 8.986481e+03 -6.561115e+05 9.952325e-03 1
 </code></pre>
 <p><code>#</code> で始まる行は説明で、<code>Columns:</code> の行が列の名前です。<code>s</code> は線の上の位置（0〜1）、<code>distance</code> は始点からの距離 [m]、<code>mask</code> は、その点が電場の計算領域の中なら 1・外（電極の中など）なら 0 です。</p>
 <p><strong>beam — ビーム診断</strong></p>
@@ -2357,12 +2371,12 @@ tgun beam -i gun.h5 --what cut --cut 0.03 -o cut.txt --plot phase.png
 </table>
 <p><code>-o</code> を省くと、結果の隣の <code>名前_envelope.txt</code>・<code>名前_cut.txt</code> に書きます。<code>--plot</code> を付けると図（<code>.png</code>）も作ります。</p>
 <p><code>summary</code> の出力:</p>
-<pre><code>I_total      = 76.8687 A (converged=True)
+<pre><code>I_total      = 74.8101 A (converged=True)
 dV           = 200000 V (V_cathode=-200000 V)
-perveance    = 8.5942e-07 A/V^1.5 (0.8594 microperv)
+perveance    = 8.3640e-07 A/V^1.5 (0.8364 microperv)
 particles    = 32 (exited 32, max_steps 0)
-exit r mean  = 0.00609325 m / max 0.00935684 m
-exit Ekin    = 194909 eV (mean)
+exit r mean  = 0.00600578 m / max 0.00792294 m
+exit Ekin    = 194817 eV (mean)
 </code></pre>
 <p><code>envelope</code> の列は <code>z</code>・<code>r_edge</code>（最も外の粒子の半径）・<code>r_rms</code>（電流で重みを付けた rms 半径）・<code>I_pass</code>（その面を通る電流 [A]）・<code>n_rays</code>（通る粒子の数）です。<code>cut</code> の列は <code>pid</code>（粒子の番号）・<code>r</code>・<code>rp</code>（傾き dr/dz）・<code>I</code>（粒子の電流 [A]）・<code>ekin_eV</code>（運動エネルギー [eV]）で、画面に rms エミッタンスも出ます。GUI の「ビーム診断」（<a href="#96-ビーム診断">9.6 節</a>）と同じ値です。</p>
 <h3 id="b6-取り込み-import-dgun-と-import-b">B.6 取り込み: import-dgun と import-b</h3>
@@ -2481,7 +2495,7 @@ tgun run -p model.tgunproj -o again.h5
     tgun run -p &quot;sweep\v$v.tgunproj&quot; -o &quot;sweep\v$v.h5&quot; | Select-String &quot;I_total = &quot;
 }
 </code></pre>
-<p><code>Select-String &quot;I_total = &quot;</code> は、最後の結果の行（<code>I_total = 1.336526e+00 A (converged)</code> など）だけを取り出します。配布版では <code>tgun</code> を <code>TGUN.exe</code> のフルパスにしてください（例 <code>&amp; &quot;C:\TGUN\TGUN.exe&quot; convert …</code>）。</p>
+<p><code>Select-String &quot;I_total = &quot;</code> は、最後の結果の行（<code>I_total = 1.308888e+00 A (converged)</code> など）だけを取り出します。配布版では <code>tgun</code> を <code>TGUN.exe</code> のフルパスにしてください（例 <code>&amp; &quot;C:\TGUN\TGUN.exe&quot; convert …</code>）。</p>
 <p>Python（終了コードで収束を確かめ、結果のファイルから電流を読む）:</p>
 <pre><code class="language-python">import subprocess
 import h5py                      # pip install h5py
@@ -2497,10 +2511,10 @@ for va in (8, 10, 12, 15):
     print(f&quot;Va = {va} kV: I = {current:.4f} A&quot; + (&quot;&quot; if code == 0 else &quot;（収束せず）&quot;))
 </code></pre>
 <p>平板のダイオード（間隔 10 mm・半径 5 mm）のモデルでの出力:</p>
-<pre><code>Va = 8 kV: I = 1.3365 A
-Va = 10 kV: I = 1.8662 A
-Va = 12 kV: I = 2.4533 A
-Va = 15 kV: I = 3.4264 A
+<pre><code>Va = 8 kV: I = 1.3089 A
+Va = 10 kV: I = 1.8272 A
+Va = 12 kV: I = 2.4025 A
+Va = 15 kV: I = 3.3559 A
 </code></pre>
 <p>空間電荷制限の電子銃では、電流は電圧の 1.5 乗に比例します（パービアンスが一定）。上の出力でも、15 kV と 8 kV の電流の比 2.564 が、電圧の比の 1.5 乗（2.567）とよく合っています。</p>
 <blockquote class="tip"><p><strong>ヒント</strong>: 2 つ以上のパラメータを振るときは、<code>--set</code> を並べます（<code>--set &quot;Va=12 kV&quot; --set &quot;gap=8 mm&quot;</code>）。コイルの電流や電極の電圧も、モデルでパラメータにしておけば（欄に <code>Va</code>・<code>I_coil</code> のように名前を書く。例題 gun_with_solenoid はそうなっています）、同じように振れます。</p>
@@ -2512,14 +2526,14 @@ Va = 15 kV: I = 3.4264 A
 python tune_perveance.py
 </code></pre>
 <pre><code>目標 1 uP（許す差 0.5%）。d_an を動かします（今 70 mm）
-  d_an =  70.0000 mm  -&gt;  0.8594 uP（-14.06%）
-  d_an =  63.0000 mm  -&gt;  1.0342 uP（+3.42%）
-  d_an =  64.2715 mm  -&gt;  0.9960 uP（-0.40%）
-合いました: d_an = 64.27 mm
+  d_an =  70.0000 mm  -&gt;  0.8364 uP（-16.36%）
+  d_an =  63.0000 mm  -&gt;  1.0066 uP（+0.66%）
+  d_an =  63.2486 mm  -&gt;  0.9994 uP（-0.06%）
+合いました: d_an = 63.25 mm
 この値の入力（コイルあり）: work\tuned.tgunproj
-モデルに反映するには、GUI のパラメータの表で d_an を 64.27 mm にします
+モデルに反映するには、GUI のパラメータの表で d_an を 63.25 mm にします
 </code></pre>
-<p>計算 3 回（約 50 秒）で合います。スクリプトがしているのは、次の 3 つのコマンドの繰り返しです（Python の標準ライブラリだけで動きます。モデルは変わりません）。</p>
+<p>計算 3 回（1〜2 分）で合います。スクリプトがしているのは、次の 3 つのコマンドの繰り返しです（Python の標準ライブラリだけで動きます。モデルは変わりません）。</p>
 <pre><code class="language-bash">tgun convert gun_with_solenoid.tgun -o work\case.tgunproj --set &quot;d_an=63 mm&quot; --set &quot;I_coil=0&quot;
 tgun run     -p work\case.tgunproj -o work\case.h5
 tgun beam    -i work\case.h5 --what summary
@@ -3044,6 +3058,13 @@ tgun selftest     # 小さな計算（平板ダイオードのメッシュと全
 <td>粒子の初期位置（d 比）</td>
 </tr>
 <tr>
+<td><code>legacy_field</code></td>
+<td>emission</td>
+<td><code>false</code></td>
+<td><code>true</code> なら、カソードの近くの電場と電流を 3.0.0b6 までの方式で求める（以前の結果の再現用）</td>
+<td>以前の方式で計算する</td>
+</tr>
+<tr>
 <td><code>dt_safety</code></td>
 <td>tracking</td>
 <td><code>0.3</code></td>
@@ -3176,16 +3197,16 @@ for gap in (8.0, 10.0, 12.0):
         json.dump(diode(gap, 5.0, 10e3), f, indent=1)
     out = subprocess.run([TGUN, &quot;run&quot;, &quot;-p&quot;, f&quot;{name}.tgunproj&quot;, &quot;-o&quot;, f&quot;{name}.h5&quot;],
                          capture_output=True, text=True)
-    last = out.stdout.strip().splitlines()[-1]          # I_total = 1.866170e+00 A (converged)
+    last = out.stdout.strip().splitlines()[-1]          # I_total = 1.827223e+00 A (converged)
     print(f&quot;gap = {gap:g} mm: {last}&quot;)
 </code></pre>
-<pre><code>gap = 8 mm: I_total = 2.924790e+00 A (converged)
-gap = 10 mm: I_total = 1.866170e+00 A (converged)
-gap = 12 mm: I_total = 1.292666e+00 A (converged)
+<pre><code>gap = 8 mm: I_total = 2.860635e+00 A (converged)
+gap = 10 mm: I_total = 1.827223e+00 A (converged)
+gap = 12 mm: I_total = 1.269841e+00 A (converged)
 </code></pre>
-<p>空間電荷制限の平板のダイオードの電流は、間隔の 2 乗に反比例します（Child–Langmuir 則）。電流 × 間隔² は 187.2・186.6・186.1
-（A·mm²）で、0.6% 以内でそろっています。</p>
-<footer>TGUN 3.0.0b5 のユーザーマニュアル（2026-12-17 に作成）</footer>
+<p>空間電荷制限の平板のダイオードの電流は、間隔の 2 乗に反比例します（Child–Langmuir 則）。電流 × 間隔² は 183.1・182.7・182.9
+（A·mm²）で、0.2% 以内でそろっています。</p>
+<footer>TGUN 3.0.0b7 のユーザーマニュアル（2026-12-30 に作成）</footer>
 </article></main>
 <button id="top" type="button" title="先頭へ">↑</button>
 <div id="zoom"><img alt=""></div>
